@@ -15,7 +15,7 @@ export default function Privacy() {
         <div className="container mx-auto px-4 md:px-8 max-w-4xl relative z-10">
           <div className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 md:mb-6">Legal &amp; Compliance</div>
           <h1 className="text-3xl md:text-6xl font-bold tracking-tighter text-growmax-black mb-4 uppercase">Privacy Policy</h1>
-          <div className="font-mono text-sm text-growmax-red uppercase tracking-widest">Last Updated: March 2026</div>
+          <div className="font-mono text-sm text-growmax-red uppercase tracking-widest">Last Updated: December 2026</div>
         </div>
       </section>
 
@@ -137,9 +137,38 @@ export default function Privacy() {
               <li><strong>Google Identity Services</strong> — Used for authentication (Google Sign-In). See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&apos;s Privacy Policy</a>.</li>
               <li><strong>Postmark / ActiveCampaign</strong> — Used for transactional email delivery.</li>
               <li><strong>Cloud Object Storage (S3-compatible)</strong> — Used for file storage (product images, documents, logos).</li>
+              <li><strong>Resend</strong> — Used to email the one-time sign-in code when you connect an AI assistant (see section 7).</li>
+              <li><strong>Cloudflare</strong> — Runs the AI assistant sign-in service at mcp.growmaxai.com and routes its requests to the region that holds your workspace.</li>
             </ul>
 
-            <h2>7. Data Security</h2>
+            <h2>7. Using Growmax with AI Assistants</h2>
+            <p>You can connect an AI assistant that supports the Model Context Protocol (MCP), such as Claude or ChatGPT, to your Growmax workspace through the Growmax connector at <strong>mcp.growmaxai.com</strong>. You choose to connect it, and you can disconnect it at any time.</p>
+
+            <h3>7.1 What we process when you connect</h3>
+            <ul>
+              <li><strong>Your work email address</strong> — to send you a one-time sign-in code and to find the workspaces where you have an account.</li>
+              <li><strong>The one-time code</strong> — stored only as a one-way hash, and deleted after use or within 10 minutes.</li>
+              <li><strong>Sign-in state</strong> — the app you are connecting and the workspace you pick, kept for up to 15 minutes while you sign in.</li>
+              <li><strong>A sign-in cookie</strong> — a signed, httpOnly cookie holding your email address for 30 minutes, so connecting a second app soon after does not need a new code.</li>
+              <li><strong>Access tokens</strong> — issued by your workspace once you approve the connection. Access tokens expire after one hour. Refresh tokens change on every use and stop working when the connection is revoked or your account is disabled.</li>
+            </ul>
+
+            <h3>7.2 What the assistant can see and do</h3>
+            <ul>
+              <li>The assistant works in <strong>one workspace</strong>, as <strong>you</strong>, with <strong>your role&apos;s permissions</strong>. It cannot see data your role cannot see.</li>
+              <li>It receives only what its requests return, for example the orders or products you ask about.</li>
+              <li>It cannot change your data on its own. Every change is proposed first, and applied only after you approve it inside Growmax.</li>
+              <li>It cannot send or collect money. It can only propose recording a payment you have received.</li>
+            </ul>
+
+            <h3>7.3 Your conversations</h3>
+            <p>Growmax receives only the requests the assistant sends to the Growmax connector, such as a search term or a product code. We do not receive or read your conversation history, your assistant&apos;s memory, or files you share with the assistant. How the assistant&apos;s provider handles your conversations is governed by that provider&apos;s own privacy policy (for example, <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Anthropic&apos;s Privacy Policy</a> for Claude).</p>
+            <p>As with the rest of the Service, we do <strong>NOT</strong> use data from connected assistants to train AI or machine learning models.</p>
+
+            <h3>7.4 Disconnecting</h3>
+            <p>To stop access, remove the Growmax connector in your assistant&apos;s settings. Your workspace administrator can also disable your account, which ends every connection you have made. To have a connection revoked for you, contact us at <a href="mailto:hello@growmax.io">hello@growmax.io</a>.</p>
+
+            <h2>8. Data Security</h2>
             <p>We implement industry-standard security measures to protect your data, including:</p>
             <ul>
               <li>Encryption in transit (TLS/HTTPS on all connections)</li>
@@ -152,7 +181,7 @@ export default function Privacy() {
               <li>Audit logging of critical actions</li>
             </ul>
 
-            <h2>8. Data Retention</h2>
+            <h2>9. Data Retention</h2>
             <ul>
               <li><strong>Account data:</strong> Retained while your account is active. Deleted upon account termination with a 30-day grace period.</li>
               <li><strong>Business data:</strong> Retained while your subscription is active. You may delete individual records at any time.</li>
@@ -162,7 +191,7 @@ export default function Privacy() {
               <li><strong>Backups:</strong> May persist for up to 30 days beyond deletion.</li>
             </ul>
 
-            <h2>9. Your Rights</h2>
+            <h2>10. Your Rights</h2>
             <p>You have the following rights regarding your personal data:</p>
             <ul>
               <li><strong>Right to Access:</strong> Request a copy of the personal data we hold about you.</li>
@@ -173,7 +202,7 @@ export default function Privacy() {
             </ul>
             <p>To exercise any of these rights, contact us at <a href="mailto:hello@growmax.io">hello@growmax.io</a>. We will respond within 30 days.</p>
 
-            <h2>10. California Residents (CCPA)</h2>
+            <h2>11. California Residents (CCPA)</h2>
             <p>If you are a California resident, you have additional rights under the California Consumer Privacy Act (CCPA):</p>
             <ul>
               <li><strong>Right to Know:</strong> You may request details about the categories and specific pieces of personal information we have collected about you.</li>
@@ -182,7 +211,7 @@ export default function Privacy() {
               <li><strong>Right to Opt-Out of Sale:</strong> We do <strong>NOT</strong> sell personal information.</li>
             </ul>
 
-            <h2>11. European Residents (GDPR)</h2>
+            <h2>12. European Residents (GDPR)</h2>
             <p>If you are located in the European Economic Area (EEA), we process your personal data under the following legal bases:</p>
             <ul>
               <li><strong>Consent:</strong> Where you have given explicit consent for specific processing activities.</li>
@@ -191,13 +220,13 @@ export default function Privacy() {
             </ul>
             <p>Our Data Protection Officer (DPO) can be reached at <a href="mailto:hello@growmax.io">hello@growmax.io</a>.</p>
 
-            <h2>12. Children&apos;s Privacy</h2>
+            <h2>13. Children&apos;s Privacy</h2>
             <p>Growmax Enterprise is not directed to individuals under the age of 16. We do not knowingly collect personal information from children.</p>
 
-            <h2>13. Changes to This Policy</h2>
+            <h2>14. Changes to This Policy</h2>
             <p>We may update this Privacy Policy from time to time. For material changes, we will provide email notice at least 30 days before the changes take effect.</p>
 
-            <h2>14. Contact Us</h2>
+            <h2>15. Contact Us</h2>
             <ul>
               <li><strong>Company:</strong> Growmax LLC</li>
               <li><strong>Location:</strong> United States of America</li>
