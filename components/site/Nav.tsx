@@ -27,6 +27,7 @@ const menus = [
     links: [
       ['Meet Minori', '/minori-ai'],
       ['Enquiry to quote', '/ai-quoting'],
+      ['AI quoting benchmark', '/ai-quoting/benchmark'],
       ['Sales teammate', '/ai-teammates/sales'],
       ['Marketing teammate', '/ai-teammates/marketing'],
       ['Operations teammate', '/ai-teammates/operations'],

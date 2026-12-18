@@ -7,6 +7,7 @@ import { pages, stories, info, hubQuestions } from '@/content/pages'
 import { vendors } from '@/content/comparisons'
 import { plans, pricingFAQ } from '@/content/pricing'
 import { Feature, Comparison, Hub, Editorial } from '@/components/site/Pages'
+import QuotingBenchmark from '@/components/site/QuotingBenchmark'
 import Pricing from '@/components/site/Pricing'
 import Start from '@/components/site/Start'
 import { FAQ, End, Intro } from '@/components/site/Shared'
@@ -32,6 +33,7 @@ export default async function Page({ params }: Props) {
   const p = info(path)
   if (!p) notFound()
   if (featurePages.some((x) => x.path === path)) return <FeaturePage page={p} />
+  if (path === '/ai-quoting/benchmark') return <QuotingBenchmark page={p} />
   if (path === '/customers')
     return (
       <>

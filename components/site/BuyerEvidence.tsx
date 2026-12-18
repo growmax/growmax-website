@@ -11,6 +11,9 @@ export default function BuyerEvidence({ path }: { path: string }) {
         <span className="kicker">Try it with sample data</span>
         <h2 id="example-heading">{item.question}</h2>
         <p>{item.answer}</p>
+        {quote && (
+          <a href="/ai-quoting/benchmark">Test nine sample RFQs <ArrowUpRight size={16} /></a>
+        )}
         <a href={item.next}>
           {item.link} <ArrowUpRight size={16} />
         </a>

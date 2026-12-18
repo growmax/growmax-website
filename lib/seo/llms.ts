@@ -1,5 +1,6 @@
 import sanitize from 'sanitize-html'
 import { evidence, factsPath, sourceFile, resultFile } from '@/content/evidence'
+import { benchmarkPath, benchmarkFAQ, summary, scope, kit, archive } from '@/content/quoting-benchmark'
 import { ai } from '@/content/ai'
 import { testsByVendor, vendors } from '@/content/comparisons'
 import { features } from '@/content/features'
@@ -31,6 +32,7 @@ const sections = [
 ] as const
 
 const questions: Record<string, readonly (readonly string[])[]> = {
+  [benchmarkPath]: benchmarkFAQ,
   '/': homeQuestions,
   '/pricing': pricingFAQ,
   '/b2b-pricing': priceFAQ,
@@ -154,6 +156,11 @@ export async function guide(full: boolean) {
     'Minori can read an enquiry, suggest catalogue matches and prepare a quotation for review. Growmax calculates the prices. A team can follow the sale through ordering, fulfilment, invoicing and collection.',
   ]
   out.push(
+    '## Industrial RFQ benchmark, version 1.0',
+    link(kit + 'inputs.json', 'Benchmark catalogue, cases and pricing rules', summary + ' ' + scope),
+    link(kit + 'observations.json', 'Measured Minori preview suggestions'),
+    link(kit + 'answers.json', 'Expected decisions and commercial explanations'),
+    link(archive, 'Excel and CSV enquiries with offline scorer, ZIP'),
     '## Worked examples for buyers',
     link(factsPath, 'Growmax pricing, plan limits and worked examples as JSON'),
     link(sourceFile, 'Fictional Ridgeline enquiry without product codes, CSV'),

@@ -1,0 +1,149 @@
+[
+  {
+    "id": "01-1",
+    "suggestion": "ELEC-1053",
+    "inputQty": 4,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "01-2",
+    "suggestion": "ELEC-1055",
+    "inputQty": 16,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "01-3",
+    "suggestion": "ELEC-1054",
+    "inputQty": 12,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "02-1",
+    "suggestion": "ELEC-1054",
+    "inputQty": 12,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "02-2",
+    "suggestion": "ELEC-1055",
+    "inputQty": 6,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "02-3",
+    "suggestion": "SEAL-025",
+    "inputQty": 8,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "03-1",
+    "suggestion": "ELEC-1065",
+    "inputQty": 3,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "03-2",
+    "suggestion": "AIR-2040",
+    "inputQty": 2,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "04-1",
+    "suggestion": "FIX-5020",
+    "inputQty": 150,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "04-2",
+    "suggestion": "FIX-5030",
+    "inputQty": 75,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "04-3",
+    "suggestion": "AIR-2040",
+    "inputQty": 2,
+    "method": "Minori suggestion",
+    "localModel": true
+  },
+  {
+    "id": "05-1",
+    "suggestion": "ELEC-1053",
+    "inputQty": 2,
+    "method": "Product code",
+    "localModel": false
+  },
+  {
+    "id": "05-2",
+    "suggestion": "ELEC-1055",
+    "inputQty": 10,
+    "method": "Product code",
+    "localModel": false
+  },
+  {
+    "id": "06-1",
+    "suggestion": "SEAL-025",
+    "inputQty": 99,
+    "method": "Product code",
+    "localModel": false
+  },
+  {
+    "id": "06-2",
+    "suggestion": "SEAL-025",
+    "inputQty": 100,
+    "method": "Product code",
+    "localModel": false
+  },
+  {
+    "id": "07-1",
+    "suggestion": "ELEC-1053",
+    "inputQty": 8,
+    "method": "Product code",
+    "localModel": false
+  },
+  {
+    "id": "07-2",
+    "suggestion": "ELEC-1054",
+    "inputQty": 6,
+    "method": "Product code",
+    "localModel": false
+  },
+  {
+    "id": "08-1",
+    "suggestion": "ELEC-1053",
+    "inputQty": 3,
+    "method": "Product code",
+    "localModel": false
+  },
+  {
+    "id": "09-1",
+    "suggestion": "ELEC-1055",
+    "inputQty": 4,
+    "method": "Product code",
+    "localModel": true
+  },
+  {
+    "id": "09-2",
+    "suggestion": "",
+    "inputQty": 2,
+    "method": "Choose an item",
+    "localModel": true
+  },
+  {
+    "id": "09-3",
+    "suggestion": "",
+    "inputQty": 2,
+    "method": "Choose an item",
+    "localModel": true
+  }
+]
