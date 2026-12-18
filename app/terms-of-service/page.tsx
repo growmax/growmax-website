@@ -1,29 +1,27 @@
-import type { Metadata } from 'next'
+import { signupUrl } from '@/lib/site/signup'
+import {info} from '@/content/pages'
+import {seo,Schema} from '@/lib/site/seo'
 import Link from 'next/link'
-
-export const metadata: Metadata = {
-  title: 'Terms of Service',
-  description: 'Growmax Enterprise Terms of Service — terms and conditions for using our cloud-based B2B revenue operations platform.',
-  alternates: { canonical: 'https://www.growmax.io/terms-of-service' },
-}
+const page=info('/terms-of-service')!
+export const metadata=seo(page)
 
 export default function Terms() {
   return (
-    <div className="min-h-screen bg-white pt-16 selection:bg-growmax-red selection:text-white">
-      <section className="pt-16 pb-8 md:pt-24 md:pb-12 border-b border-gray-200 bg-grid-blueprint relative">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-white pointer-events-none" />
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl relative z-10">
-          <div className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 md:mb-6">Legal &amp; Compliance</div>
-          <h1 className="text-3xl md:text-6xl font-bold tracking-tighter text-growmax-black mb-4 uppercase">Terms of Service</h1>
-          <div className="font-mono text-sm text-growmax-red uppercase tracking-widest">Last Updated: March 2026</div>
+    <div className="legal shell"><Schema page={page}/>
+      <section>
+        <div />
+        <div>
+          <div>Legal &amp; Compliance</div>
+          <h1>Terms of Service</h1>
+          <div>Last Updated: March 2026</div>
         </div>
       </section>
 
-      <section className="py-10 md:py-16">
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-          <div className="prose prose-sm md:prose-base max-w-none prose-headings:font-bold prose-headings:tracking-tighter prose-headings:uppercase prose-headings:text-growmax-black prose-p:text-gray-600 prose-p:font-light prose-p:leading-relaxed prose-a:text-growmax-red">
-            <p className="font-mono text-xs md:text-sm uppercase bg-gray-50 p-3 md:p-4 border border-gray-200 mb-6 md:mb-8">
-              These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the Growmax Enterprise platform (&ldquo;Service&rdquo;) provided by Growmax LLC (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;). Please read these Terms carefully before using the Service. — Growmax LLC, USA — hello@growmax.io
+      <section>
+        <div>
+          <div>
+            <p>
+              These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of the Growmax platform (&ldquo;Service&rdquo;) provided by Growmax LLC (&ldquo;Company&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;). Please read these Terms carefully before using the Service. — Growmax LLC, USA — hello@growmax.io
             </p>
 
             <h2>1. Acceptance of Terms</h2>
@@ -33,7 +31,7 @@ export default function Terms() {
             <h2>2. Account Registration</h2>
             <p>To use the Service, you must register for an account. By registering, you agree to the following:</p>
             <ul>
-              <li>Registration requires a valid Google account (Google Sign-In is used for identity verification).</li>
+              <li>Registration requires access to the email address you use to verify your account.</li>
               <li>Each registration creates a workspace (organization) with a unique subdomain.</li>
               <li>You must provide accurate and complete information, including your company name and country.</li>
               <li>You are responsible for maintaining the confidentiality of your account credentials.</li>
@@ -42,7 +40,7 @@ export default function Terms() {
             </ul>
 
             <h2>3. Service Description</h2>
-            <p>Growmax Enterprise is a cloud-based business management platform that provides:</p>
+            <p>Growmax is a cloud-based business management platform that provides:</p>
             <ul>
               <li>Product catalog and inventory management</li>
               <li>Customer and supplier relationship management</li>
@@ -57,11 +55,11 @@ export default function Terms() {
             </ul>
             <p>The Service is provided as a multi-tenant SaaS platform. Each organization operates within an isolated workspace.</p>
 
-            <h2>4. Subscription &amp; Free Trial</h2>
+            <h2>4. Subscriptions and billing</h2>
             <ul>
-              <li>Growmax Enterprise offers a free trial period to allow you to evaluate the Service.</li>
-              <li>After the trial period, continued use requires a paid subscription.</li>
-              <li>Subscription fees are billed in advance on a monthly or annual basis.</li>
+              <li>Activating a self-service plan requires a paid subscription.</li>
+              <li>Your plan includes monthly Minori credits. Additional credit packs are optional purchases.</li>
+              <li>Self-service subscriptions are billed monthly in advance.</li>
               <li>All fees are non-refundable unless otherwise stated in writing.</li>
             </ul>
 
@@ -104,7 +102,7 @@ export default function Terms() {
               <li><strong>Location:</strong> United States of America</li>
               <li><strong>Email:</strong> <a href="mailto:hello@growmax.io">hello@growmax.io</a></li>
             </ul>
-            <p>See also our <Link href="/privacy">Privacy Policy</Link> or <a href="https://app.growmaxai.com/register" target="_blank" rel="noopener noreferrer">Create an Account</a> to get started.</p>
+            <p>See also our <Link href="/privacy">Privacy Policy</Link> or <a href={signupUrl()} target="_blank" rel="noopener noreferrer">Create an Account</a> to get started.</p>
           </div>
         </div>
       </section>

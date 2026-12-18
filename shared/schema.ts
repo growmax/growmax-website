@@ -15,7 +15,15 @@ export const demoRequests = pgTable("demo_requests", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const insertDemoRequestSchema = createInsertSchema(demoRequests).omit({
+export const insertDemoRequestSchema = createInsertSchema(demoRequests, {
+  firstName: z.string().trim().min(1).max(100),
+  lastName: z.string().trim().min(1).max(100),
+  email: z.string().trim().email().max(254),
+  company: z.string().trim().min(1).max(180),
+  companySize: z.string().trim().min(1).max(80),
+  modules: z.array(z.string().trim().min(1).max(125)).min(1).max(20),
+  message: z.string().trim().max(2500).nullable().optional(),
+}).omit({
   id: true,
   createdAt: true,
 });
@@ -29,7 +37,7 @@ export const newsletterSubscriptions = pgTable("newsletter_subscriptions", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
-export const insertNewsletterSchema = createInsertSchema(newsletterSubscriptions).omit({
+export const insertNewsletterSchema = createInsertSchema(newsletterSubscriptions, { email: z.string().trim().email().max(254) }).omit({
   id: true,
   createdAt: true,
 });

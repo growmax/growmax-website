@@ -1,53 +1,152 @@
-import type { Metadata } from 'next'
-import { notFound, permanentRedirect } from 'next/navigation'
-import { storage } from '@/lib/storage'
-import QueryProvider from '@/components/providers/QueryProvider'
-import BlogPostClient from './BlogPostClient'
-import { articleSchema } from '@/lib/structuredData'
-
-export const revalidate = 3600
-
-// Without generateStaticParams a dynamic segment stays fully dynamic (no-store) and
-// `revalidate` has no effect. An empty list prerenders nothing at build time and
-// caches each slug on its first request (ISR), which is what H1 needs.
+import { answerId, bodySections, nextId, review } from '@/lib/site/review'
+import anchorMap from '@/content/journal-anchors.json'
+import { notFound } from 'next/navigation'
+import { articles, findArticle, articleTopic, type Article } from '@/lib/site/articles'
+import { seo, Schema, identity } from '@/lib/site/seo'
+import { BASE_URL } from '@/lib/seo/indexableRoutes'
+import { Crumb, End } from '@/components/site/Shared'
+import { info } from '@/content/pages'
+import { ArrowRight } from 'lucide-react'
+import { demoTask } from '@/content/buyer-guides'
+export const revalidate = false
+type Props = { params: Promise<{ slug: string }> }
+const details = (p: Article) => ({ title: p.title, description: p.excerpt, path: '/blog/' + p.slug })
 export async function generateStaticParams() {
-  return []
+  return (await articles()).map(({ slug }) => ({ slug }))
 }
-
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params
-  const post = await storage.getBlogPostBySlug(slug)
-  if (!post) {
-    // Missing slug: check for a redirect before returning the not-found metadata,
-    // so a middleware timeout (H3) can never get cached as a 404 for an hour.
-    const redirect = await storage.getRedirect(slug)
-    if (redirect) permanentRedirect(`/blog/${redirect.newPath}`)
-    return { title: 'Article Not Found | Growmax Intelligence', robots: { index: false, follow: false } }
-  }
-  return {
-    title: `${post.title} | Growmax Intelligence`,
-    description: post.excerpt,
-    openGraph: {
-      title: `${post.title} | Growmax Intelligence`,
-      description: post.excerpt,
-      url: `https://www.growmax.io/blog/${post.slug}`,
-      type: 'article', images: [{ url: '/opengraph.jpg', width: 1200, height: 630, alt: 'Growmax — B2B Revenue Operations Platform' }]},
-    twitter: { card: 'summary_large_image', title: `${post.title} | Growmax Intelligence`, description: post.excerpt },
-    alternates: { canonical: `https://www.growmax.io/blog/${post.slug}` },
-  }
+export async function generateMetadata({ params }: Props) {
+  const a = await findArticle((await params).slug)
+  return a ? seo(details(a), a) : { title: 'Article not found | Growmax', robots: { index: false } }
 }
-
-export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function Post({ params }: Props) {
   const { slug } = await params
-  const post = await storage.getBlogPostBySlug(slug)
-  if (!post) {
-    // Missing slug: check for a redirect before the real HTTP 404 (was 200 soft 404),
-    // so a middleware timeout (H3) can never get cached as a 404 for an hour.
-    const redirect = await storage.getRedirect(slug)
-    if (redirect) permanentRedirect(`/blog/${redirect.newPath}`)
-    notFound()
-  }
-  const schema = JSON.stringify(articleSchema({ title: post.title, description: post.excerpt, slug: post.slug, date: post.date, author: post.author, createdAt: post.createdAt, updatedAt: post.updatedAt }))
-  const postData = { ...post, relatedSlugs: post.relatedSlugs ?? [] }
-  return <QueryProvider><BlogPostClient slug={slug} post={postData} schema={schema} /></QueryProvider>
+  const a = await findArticle(slug)
+  if (!a) notFound()
+  const url = BASE_URL + '/blog/' + slug,
+    revision = review(a),
+    path = articleTopic(a),
+    destination = info(path)!
+  const related = (await articles()).filter(
+    (b) =>
+      b.slug !== slug &&
+      (b.category === a.category || path === articleTopic(b) || a.relatedSlugs.includes(b.slug)),
+  )
+  const score = (b: Article) =>
+    Number(a.relatedSlugs.includes(b.slug)) * 4 +
+    Number(path === articleTopic(b)) * 2 +
+    Number(a.category === b.category)
+  related.sort((x, y) => score(y) - score(x) || x.slug.localeCompare(y.slug))
+  const sections = bodySections(a)
+  // Preserve inbound fragment links to retired headings, without restoring outdated claims.
+  const ids = new Set(a.sections.map((s) => s.headingId))
+  const aliases = (anchorMap as Record<string, Record<string, string[]>>)[slug] ?? {}
+  const anchors = (target: string) =>
+    (aliases[target] ?? [])
+      .filter((id) => !ids.has(id))
+      .map((id) => <span aria-hidden="true" id={id} key={id} />)
+  return (
+    <>
+      <Schema
+        page={details(a)}
+        parent="/blog"
+        extra={[
+          {
+            '@type': 'BlogPosting',
+            '@id': url + '#article',
+            headline: a.title,
+            inLanguage: 'en',
+            ...(revision && { abstract: revision.answer, isRelatedTo: BASE_URL + revision.docs }),
+            description: a.excerpt,
+            mainEntityOfPage: url,
+            url,
+            author: { '@type': a.author.includes('Team') ? 'Organization' : 'Person', name: a.author },
+            publisher: identity,
+            datePublished: a.createdAt,
+            dateModified: a.updatedAt,
+            image: BASE_URL + '/always/share.png',
+            articleSection: a.category,
+          },
+        ]}
+      />
+      <article className="shell post">
+        <header>
+          <Crumb parent="/blog" label={a.category} />
+          <h1>{a.title}</h1>
+          {revision ? (
+            <div className="article-answer" id={answerId}>
+              {anchors(answerId)}
+              <h2>{revision.question}</h2>
+              <p>{revision.answer}</p>
+            </div>
+          ) : (
+            <p className="lead">{a.excerpt}</p>
+          )}
+          <div className="byline">
+            {a.author} <span>·</span> <time dateTime={a.createdAt}>{a.date}</time>
+            {a.readTime && ' · ' + a.readTime}
+          </div>
+        </header>
+        <div className="post-grid">
+          <aside>
+            <div>
+              <b>In this article</b>
+              {sections
+                .filter((s) => s.headingId && s.heading)
+                .map((s, i) => (
+                  <a href={'#' + s.headingId} key={i}>
+                    {s.heading}
+                  </a>
+                ))}
+              <a className="readnext" href={destination.path}>
+                {revision?.label ?? 'Explore ' + destination.label} <ArrowRight />
+              </a>
+            </div>
+          </aside>
+          <div className="prose">
+            {sections.map((s, i) => (
+              <section key={i} id={s.headingId || 'section-' + i}>
+                {anchors(s.headingId)}
+                {s.heading && <h2>{s.heading}</h2>}
+                <div dangerouslySetInnerHTML={{ __html: s.content }} />
+              </section>
+            ))}
+            <div className="nextstep" id={revision ? nextId : undefined}>
+              {anchors(nextId)}
+              {!related.length && anchors('related')}
+              <b>{revision?.label ?? 'Try it in Growmax'}</b>
+              <p>{destination.description}</p>
+              <div className="article-actions">
+                <a href={destination.path}>
+                  {destination.label} <ArrowRight />
+                </a>
+                {revision && (
+                  <a href={revision.docs}>
+                    Read the setup guide <ArrowRight />
+                  </a>
+                )}
+                <a href={'/demo?workflow=' + demoTask(path)}>
+                  Book a walkthrough <ArrowRight />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      {related.length > 0 && (
+        <section className="related shell">
+          {anchors('related')}
+          <h2>Keep reading</h2>
+          <div>
+            {related.slice(0, 3).map((r) => (
+              <a key={r.slug} href={'/blog/' + r.slug}>
+                {r.title}
+                <ArrowRight />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+      <End />
+    </>
+  )
 }

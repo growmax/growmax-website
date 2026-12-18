@@ -1,26 +1,21 @@
-import { MetadataRoute } from 'next'
-import { storage } from '@/lib/storage'
+import type { MetadataRoute } from 'next'
+import { evidence, reviewedOn } from '@/content/evidence'
+import { articles } from '@/lib/site/articles'
 import { BASE_URL, indexableRoutes } from '@/lib/seo/indexableRoutes'
-
+export const revalidate = false
+export const dynamic = 'force-static'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  let blogPosts: MetadataRoute.Sitemap = []
-  try {
-    const posts = await storage.getPublishedBlogPosts()
-    blogPosts = posts.map(post => ({
-      url: `${BASE_URL}/blog/${post.slug}`,
-      lastModified: post.updatedAt,
-      changeFrequency: 'weekly' as const,
-      priority: 0.7,
-    }))
-  } catch {}
-
   return [
-    ...indexableRoutes.map(route => ({
-      url: `${BASE_URL}${route.url}`,
-      lastModified: new Date(),
-      changeFrequency: route.changeFrequency,
-      priority: route.priority,
+    ...indexableRoutes.map((p) => ({
+      ...p,
+      url: BASE_URL + p.url,
+      ...(evidence[p.url] || p.url === '/pricing' || p.url === '/comparisons/zoho-commerce-alternatives'
+        ? { lastModified: reviewedOn }
+        : {}),
     })),
-    ...blogPosts,
+    ...(await articles()).map((p) => ({
+      url: BASE_URL + '/blog/' + p.slug,
+      lastModified: new Date(p.updatedAt),
+    })),
   ]
 }

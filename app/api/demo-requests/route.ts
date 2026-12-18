@@ -1,14 +1,19 @@
+import { saveLead } from '@/lib/site/leads'
+import { preview } from '@/lib/site/preview'
 import { NextResponse, after } from 'next/server'
-import { storage } from '@/lib/storage'
+
 import { insertDemoRequestSchema } from '@/lib/schema'
 
 export async function POST(req: Request) {
+  if (preview)
+    return NextResponse.json({ error: 'Local preview only' }, { status: 403 })
   try {
-    const body = await req.json()
+    const body = await req.json().catch(() => null)
     const parsed = insertDemoRequestSchema.safeParse(body)
     if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 })
 
-    const result = await storage.createDemoRequest(parsed.data)
+    const { check } = await saveLead(req, 'demo-requests', parsed.data)
+    if (check) return NextResponse.json({ checked: true }, { status: 200 })
 
     const webhookUrl = process.env.GOOGLE_CHAT_WEBHOOK_URL
     const data = parsed.data
@@ -27,16 +32,16 @@ export async function POST(req: Request) {
           } else {
             console.error('[webhook] Failed:', res.status)
           }
-        } catch (err) {
-          console.error('[webhook] Failed:', err instanceof Error ? err.message : String(err))
+        } catch {
+          console.error('[webhook] Delivery failed')
         }
       })
     } else {
       console.warn('[webhook] GOOGLE_CHAT_WEBHOOK_URL not set; skipping notification')
     }
 
-    return NextResponse.json(result, { status: 201 })
+    return NextResponse.json({ ok: true }, { status: 201 })
   } catch {
-    return NextResponse.json({ error: 'Failed to submit demo request' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to submit demo request' }, { status: 503 })
   }
 }

@@ -7,12 +7,20 @@
     "node": "22.x"
   },
   "scripts": {
+    "journal:export": "node scripts/site/publish-journal.mjs",
     "dev": "next dev --turbopack -p 5000 --hostname 0.0.0.0",
     "build": "rm -rf .next && next build",
     "start": "next start -p 5000 --hostname 0.0.0.0",
     "check": "tsc",
     "db:push": "drizzle-kit push",
-    "seed:arc-ai-article": "tsx scripts/seed-arc-ai-article.ts"
+    "seed:arc-ai-article": "tsx scripts/seed-arc-ai-article.ts",
+    "editor:import": "npm run import --prefix cms",
+    "editor:start": "npm run start --prefix cms",
+    "inventory:site": "node scripts/site/inventory.mjs",
+    "verify:site": "node scripts/site/verify.mjs",
+    "verify:flows": "node scripts/site/interactions.mjs",
+    "dev:local": "next dev -H 127.0.0.1 -p 4820",
+    "start:local": "next start -H 127.0.0.1 -p 4820"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -47,6 +55,7 @@
     "@radix-ui/react-tooltip": "^1.2.8",
     "@tailwindcss/postcss": "^4.3.0",
     "@tanstack/react-query": "^5.60.5",
+    "@types/sanitize-html": "^2.16.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/functions": "^3.9.9",
     "@vercel/speed-insights": "^2.1.0",
@@ -74,7 +83,9 @@
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.66.0",
     "react-resizable-panels": "^2.1.9",
+    "read-excel-file": "^9.3.29",
     "recharts": "^2.15.4",
+    "sanitize-html": "^2.18.2",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.3.1",
     "tailwindcss-animate": "^1.0.7",
@@ -85,13 +96,16 @@
     "zod-validation-error": "^3.4.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.61.1",
     "@types/node": "^20.19.0",
     "@types/pg": "^8.20.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "autoprefixer": "^10.4.21",
+    "cheerio": "^1.1.2",
     "drizzle-kit": "^0.31.4",
     "postcss": "^8.5.6",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.20.5",
     "typescript": "5.6.3"
