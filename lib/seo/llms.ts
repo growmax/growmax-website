@@ -1,151 +1,242 @@
-import type { BlogPost } from '@/lib/schema'
-import { BASE_URL, indexableRoutes } from '@/lib/seo/indexableRoutes'
-import type { DocsIndex, DocsPage } from '@/lib/seo/docs'
+import sanitize from 'sanitize-html'
+import { evidence, factsPath, sourceFile, resultFile } from '@/content/evidence'
+import { ai } from '@/content/ai'
+import { testsByVendor, vendors } from '@/content/comparisons'
+import { features } from '@/content/features'
+import { approvalFAQ, featurePages, priceFAQ } from '@/content/featurePages'
+import { industries } from '@/content/industries'
+import { homeQuestions, hubQuestions, hubs, stories } from '@/content/pages'
+import { matrix, packTerms, plans, pricingFAQ, quoteTerms, rates } from '@/content/pricing'
+import { customerFacts, proofPages, sapFaqs } from '@/content/proof'
+import { trade } from '@/content/trade'
+import { bodySections, review } from '@/lib/site/review'
+import { buyerGuides } from '@/content/buyer-guides'
+import { articles } from '@/lib/site/articles'
+import { signupUrl } from '@/lib/site/signup'
+import { getDocsIndex } from './docs'
+import { BASE_URL } from './indexableRoutes'
 
-const coreDescriptions: Record<string, string> = {
-  '/': 'B2B commerce software for manufacturers and distributors.',
-  '/revenue-platform': 'Growmax revenue platform for connected B2B commerce operations.',
-  '/revenue-platform/compare': 'Compare Growmax capabilities for B2B commerce teams.',
-  '/minori-ai': 'Minori AI prepares quotes, orders, and product data for human review.',
-  '/minori-ai/commerce-agents': 'Commerce agent capabilities for manufacturers and distributors.',
-  '/minori-ai/connect': 'Connect Minori AI with commerce data and operational systems.',
-  '/minori-ai/how-it-works': 'How Minori AI turns requests into governed, reviewable work.',
-  '/demo': 'Request a Growmax product demonstration.',
-  '/company/about': 'About Growmax and its work in B2B commerce.',
-  '/blog': 'Growmax insights and guidance for B2B commerce teams.',
-  '/solutions/spare-parts-ecommerce': 'Ecommerce capabilities for spare-parts businesses.',
-  '/write-for-us': 'Contributor information for the Growmax blog.',
-  '/privacy': 'Growmax privacy policy.',
-  '/terms-of-service': 'Growmax terms of service.',
+// Keep every published URL in the compact index. Only the long edition expands
+// product workflows, answers, evidence, comparison tasks and article bodies.
+const sections = [
+  ['Growmax', hubs],
+  [
+    'B2B sales and commerce',
+    [...featurePages, ...stories.filter((s) => !ai.includes(s) && !industries.includes(s))],
+  ],
+  ['Minori and AI teammates', ai],
+  ['Customers and integrations', proofPages],
+  ['Industry examples', industries],
+  ['Platform comparisons', vendors],
+] as const
+
+const questions: Record<string, readonly (readonly string[])[]> = {
+  '/': homeQuestions,
+  '/pricing': pricingFAQ,
+  '/b2b-pricing': priceFAQ,
+  '/order-approvals': approvalFAQ,
+  '/sap-integration': sapFaqs,
 }
 
-function titleFromPath(path: string) {
-  if (path === '/') return 'Growmax'
-  return path
-    .split('/')
+const singleLine = (text: string) => text.replace(/\s+/g, ' ').trim()
+
+// Keep headings, paragraphs, list items and table rows separate in article text.
+// Removing all the HTML first used to join the last word of a paragraph to the next one.
+function plain(html: string) {
+  const blocks = html
+    .replace(/<(?:br\b[^>]*|\/(?:p|li|div|blockquote|h[1-6]|tr|pre|dt|dd))>/gi, '\n')
+    .replace(/<\/t[hd]>\s*(?=<t[hd]\b)/gi, ' | ')
+    .replace(/<li\b[^>]*>/gi, '- ')
+  return sanitize(blocks, { allowedTags: [], allowedAttributes: {} })
+    .replace(/&amp;/g, '&')
+    .split('\n')
+    .map(singleLine)
     .filter(Boolean)
-    .at(-1)!
-    .split('-')
-    .map(word => {
-      const upper = word.toUpperCase()
-      if (['B2B', 'AI', 'ERP', 'CRM', 'PPE', 'HVAC'].includes(upper)) return upper
-      return word.charAt(0).toUpperCase() + word.slice(1)
-    })
-    .join(' ')
+    .join('\n')
 }
 
-function descriptionForPath(path: string) {
-  if (coreDescriptions[path]) return coreDescriptions[path]
-  if (path.startsWith('/comparisons/')) return `Growmax comparison guide for teams evaluating ${titleFromPath(path)}.`
-  if (path.startsWith('/industries/')) return `B2B commerce guidance and capabilities for ${titleFromPath(path).toLowerCase()}.`
-  return `Growmax information about ${titleFromPath(path).toLowerCase()}.`
+function link(path: string, name: string, description?: string) {
+  const label = singleLine(name).replace(/[[\]]/g, '\\$&')
+  const url = path.startsWith('/') ? BASE_URL + path : path
+  return '- [' + label + '](' + url + ')' + (description ? ': ' + singleLine(description) : '')
 }
 
-function cleanText(value: string) {
-  return value
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;/gi, "'")
-    .replace(/\s+/g, ' ')
-    .trim()
-}
+const amount = (n: number) => n.toLocaleString('en-US')
 
-function routeLine(path: string) {
-  return `- [${titleFromPath(path)}](${BASE_URL}${path}): ${descriptionForPath(path)}`
-}
+const taskRates = rates.map(
+  ([name, fee]) => name + ' · ' + fee + (fee === 1 ? ' credit' : ' credits') + ' each',
+)
 
-function docsLine(page: DocsPage) {
-  return `- [${cleanText(page.title)}](${BASE_URL}${page.path})${page.description ? `: ${cleanText(page.description)}` : ''}`
-}
-
-function docsLines(docs?: DocsIndex | null) {
-  const overview = [
-    '## Product documentation',
-    '',
-    'Growmax ARC is the B2B commerce and revenue operations product. Its help center explains how manufacturers and distributors run quote-to-cash, customer portals, catalog and pricing, purchasing and inventory on it.',
-    '',
-    `- [Growmax ARC documentation](${BASE_URL}/docs/): Help center home.`,
-    `- [Developer docs](${BASE_URL}/docs/developers/): GraphQL and REST APIs, MCP server for AI assistants, webhooks and app development.`,
-    `- [GraphQL API reference](${BASE_URL}/docs/api/graphql/): Every query, mutation and type.`,
-    `- [REST API reference](${BASE_URL}/docs/api/rest/): Service REST endpoints.`,
-    `- [Docs sitemap](${BASE_URL}/docs/sitemap.xml)`,
-    '',
-  ]
-  if (!docs) return overview
-  return [
-    ...overview,
-    ...docs.guides.flatMap(section => [
-      `### ${section.label}`,
+function plansList(full: boolean) {
+  const entries = plans.map((p) =>
+    link(
+      signupUrl(p.name),
+      p.name,
+      'US$' +
+        amount(p.price) +
+        ' per month with ' +
+        amount(p.credits) +
+        ' AI credits. ' +
+        p.fit +
+        (full ? ' ' + p.features.join(' · ') : ''),
+    ),
+  )
+  if (full) {
+    const table = [matrix[0], matrix[0].map(() => '---'), ...matrix.slice(1)]
+    entries.push('', table.map((row) => '| ' + row.join(' | ') + ' |').join('\n'))
+    entries.push(
       '',
-      ...(section.description ? [`${section.description} Overview: ${BASE_URL}/docs/${section.key}/`, ''] : []),
-      ...section.pages.map(page => docsLine(page)),
+      '#### AI credits per completed task',
       '',
-    ]),
-    ...(docs.developers.length
-      ? ['## Developer documentation', '', ...docs.developers.map(page => docsLine(page)), '']
-      : []),
-  ]
+      taskRates.map((rate) => '- ' + rate).join('\n'),
+    )
+  }
+  return entries.join('\n')
 }
 
-export function buildLlmsTxt(posts: BlogPost[], docs?: DocsIndex | null) {
-  const core = indexableRoutes.filter(route => !route.url.startsWith('/comparisons/') && !route.url.startsWith('/industries/'))
-  const comparisons = indexableRoutes.filter(route => route.url.startsWith('/comparisons/'))
-  const industries = indexableRoutes.filter(route => route.url.startsWith('/industries/'))
-  const uniquePosts = [...new Map(posts.map(post => [post.slug, post])).values()]
+function details(path: string) {
+  const text: string[] = []
+  const buyerGuide = buyerGuides[path]
+  if (buyerGuide)
+    text.push('**' + buyerGuide.question + '** ' + buyerGuide.answer, link(buyerGuide.docs, buyerGuide.label))
+  if (path === '/pricing') text.push(plansList(true))
+  if (path === '/customers') text.push(...customerFacts.map((row) => row.join(' — ')))
+  const story = stories.find((s) => s.path === path)
+  if (story)
+    text.push(story.lead, story.example, ...story.steps.map(([label, body]) => '**' + label + '** ' + body))
+  const order = trade[path]
+  if (order)
+    text.push(
+      'Sample enquiry from ' + order.buyer + ' — ' + order.request,
+      order.items.map((row) => '- ' + row.join(' · ')).join('\n'),
+      order.check,
+      order.decision,
+    )
+  const vendor = vendors.find((v) => v.path === path)
+  if (vendor) {
+    const t = testsByVendor[path]
+    text.push(
+      t.strength,
+      t.growmax,
+      vendor.need,
+      vendor.test,
+      vendor.question,
+      ...t.steps,
+      ...t.questions.map(([q, a]) => '**' + q + '** ' + a),
+      link(vendor.source, vendor.label + ' reference'),
+    )
+  }
+  for (const [question, answer] of story?.faqs ?? questions[path] ?? hubQuestions[path] ?? [])
+    text.push('**' + question + '** ' + answer)
+  if (path === '/features') {
+    text.push('Availability depends on the subscription, configuration and user permissions.')
+    for (const group of new Set(features.map((f) => f[0]))) {
+      text.push(
+        '#### ' + group,
+        features
+          .filter((f) => f[0] === group)
+          .map(([, title, body, target]) => link(target, title, body))
+          .join('\n'),
+      )
+    }
+  }
+  return text
+}
 
-  return [
+export async function guide(full: boolean) {
+  const [docs, posts] = await Promise.all([getDocsIndex(full), articles(full)])
+  const out = [
     '# Growmax',
-    '',
-    '> Growmax provides B2B commerce software and Minori AI for manufacturers and distributors. The platform helps teams prepare quotes, orders, product data, and connected revenue operations with human review.',
-    '',
-    `Canonical site: ${BASE_URL}`,
-    `Sitemap: ${BASE_URL}/sitemap.xml`,
-    `Expanded LLM content: ${BASE_URL}/llms-full.txt`,
-    '',
-    '## Main pages',
-    ...core.map(route => routeLine(route.url)),
-    '',
-    ...docsLines(docs),
-    '## Industry pages',
-    ...industries.map(route => routeLine(route.url)),
-    '',
-    '## Comparison pages',
-    ...comparisons.map(route => routeLine(route.url)),
-    '',
-    '## Blog posts',
-    ...(uniquePosts.length
-      ? uniquePosts.map(post => `- [${cleanText(post.title)}](${BASE_URL}/blog/${post.slug}): ${cleanText(post.excerpt)}`)
-      : [`- [Growmax blog](${BASE_URL}/blog): Published B2B commerce insights and guidance.`]),
-    '',
-  ].join('\n')
-}
-
-export function buildLlmsFullTxt(posts: BlogPost[], docs?: DocsIndex | null) {
-  const uniquePosts = [...new Map(posts.map(post => [post.slug, post])).values()]
-  return [
-    buildLlmsTxt(uniquePosts, docs),
-    ...(docs?.restEndpoints.length
-      ? ['## REST API endpoints', '', ...docs.restEndpoints.map(page => docsLine(page)), '']
-      : []),
-    '## Expanded blog content',
-    '',
-    ...uniquePosts.flatMap(post => [
-      `### ${cleanText(post.title)}`,
-      '',
-      `Source: ${BASE_URL}/blog/${post.slug}`,
-      '',
-      cleanText(post.excerpt),
-      '',
-      ...(post.sections ?? []).flatMap(section => [
-        `#### ${cleanText(section.heading)}`,
-        '',
-        cleanText(section.content),
-        '',
-      ]),
-    ]),
-  ].join('\n')
+    '> AI sales and commerce for B2B distributors, manufacturers and wholesalers. Minori is the AI teammate inside Growmax.',
+    'For a product demonstration, choose a workflow at ' +
+      BASE_URL +
+      '/demo. Product examples use sample orders. Availability depends on the plan, permissions and connected data.',
+    'Minori can read an enquiry, suggest catalogue matches and prepare a quotation for review. Growmax calculates the prices. A team can follow the sale through ordering, fulfilment, invoicing and collection.',
+  ]
+  out.push(
+    '## Worked examples for buyers',
+    link(factsPath, 'Growmax pricing, plan limits and worked examples as JSON'),
+    link(sourceFile, 'Fictional Ridgeline enquiry without product codes, CSV'),
+    link(resultFile, 'Ridgeline draft with matched products and account prices, CSV'),
+    ...Object.entries(evidence).map(([path, item]) =>
+      link(path + '#worked-example', item.question, item.answer),
+    ),
+  )
+  for (const [section, pages] of sections) {
+    out.push('## ' + section)
+    if (full) {
+      for (const p of pages)
+        out.push('### ' + p.title, link(p.path, p.label, p.description), ...details(p.path))
+    } else {
+      out.push(
+        pages
+          .map((p) => {
+            const notes =
+              p.path === '/pricing'
+                ? [p.description, quoteTerms, packTerms, taskRates.join('. ') + '.'].join(' ')
+                : p.description
+            return link(p.path, p.title, notes)
+          })
+          .join('\n'),
+      )
+      if (pages === hubs) out.push('## Monthly plans with Minori', plansList(false))
+    }
+  }
+  out.push('## Documentation', link('/docs/', 'Help and developer documentation'))
+  if (docs)
+    for (const group of [
+      ...docs.guides,
+      { label: 'Developers', pages: docs.developers },
+      { label: 'API references', pages: docs.apiRoots },
+      ...(full ? [{ label: 'REST API reference', pages: docs.restEndpoints }] : []),
+    ]) {
+      if (group.pages.length)
+        out.push(
+          '## ' + group.label,
+          group.pages.map((d) => link(d.path, d.title, full ? d.description : undefined)).join('\n'),
+        )
+    }
+  out.push('## Growmax Intelligence')
+  if (full) {
+    for (const a of posts) {
+      out.push(
+        '### ' + singleLine(a.title),
+        link('/blog/' + a.slug, a.title, review(a) ? undefined : a.excerpt),
+      )
+      const revision = review(a)
+      if (revision) out.push('#### ' + singleLine(revision.question), revision.answer)
+      for (const part of bodySections(a)) {
+        if (part.heading) out.push('#### ' + singleLine(part.heading))
+        const paragraphs = plain(part.content)
+        if (paragraphs) out.push(paragraphs)
+      }
+      if (revision)
+        out.push(
+          '#### ' + singleLine(revision.label),
+          link(revision.path, 'Explore Growmax'),
+          link(revision.docs, 'Read the setup guide'),
+        )
+    }
+  } else out.push(posts.map((a) => link('/blog/' + a.slug, a.title)).join('\n'))
+  if (full && docs.graphPages.length)
+    out.push('## GraphQL operations and types', docs.graphPages.map((p) => link(p.path, p.title)).join('\n'))
+  out.push(
+    '## Site indexes',
+    [
+      full
+        ? link('/llms.txt', 'Growmax link index')
+        : link('/llms-full.txt', 'Full Growmax product guide and articles'),
+      link('/sitemap.xml', 'Marketing pages and published articles'),
+      link('/docs/sitemap.xml', 'Product documentation and API references'),
+      link('/feed.xml', 'Latest articles in RSS'),
+    ].join('\n'),
+  )
+  // Preserve case-sensitive URLs and identifiers when normalizing older display names.
+  return (
+    out
+      .join('\n\n')
+      .replace(/https?:\/\/[^\s)]+|Growmax ARC|Growmax Enterprise|\bARC\b/g, (value) =>
+        value.startsWith('http') ? value : 'Growmax',
+      ) + '\n'
+  )
 }

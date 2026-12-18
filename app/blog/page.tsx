@@ -1,48 +1,47 @@
-import type { Metadata } from 'next'
-import QueryProvider from '@/components/providers/QueryProvider'
-import BlogListClient from './BlogListClient'
-import { collectionPageSchema } from '@/lib/structuredData'
-import { storage } from '@/lib/storage'
-
-export const revalidate = 3600
-
-export const metadata: Metadata = {
-  title: 'Growmax Intelligence | B2B Commerce & Distribution Insights',
-  description: 'Expert insights on B2B eCommerce, industrial distribution, spare parts management, AI in commerce, and sales automation for manufacturers and distributors.',
-  alternates: { canonical: 'https://www.growmax.io/blog' },
-  openGraph: {
-    title: 'Growmax Intelligence | B2B Commerce & Distribution Insights',
-    description: 'Expert insights on B2B eCommerce, industrial distribution, spare parts management, and sales automation.',
-    url: 'https://www.growmax.io/blog',
-    images: [{ url: '/opengraph.jpg', width: 1200, height: 630, alt: 'Growmax — B2B Revenue Operations Platform' }],
-  },
-}
-
-export default async function BlogPage() {
-  const schema = JSON.stringify(collectionPageSchema({
-    title: 'Growmax Intelligence — B2B Commerce & Distribution Insights',
-    description: 'Expert insights on B2B eCommerce, industrial distribution, spare parts management, AI in commerce, and sales automation for manufacturers and distributors.',
-    path: '/blog',
-  }))
-
-  const dbPosts = await storage.getPublishedBlogPosts()
-  const initialPosts = dbPosts.map((p) => ({
-    id: p.id,
-    title: p.title,
-    category: p.category,
-    date: p.createdAt
-      ? new Date(p.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-      : '',
-    slug: p.slug,
-    author: p.author,
-    excerpt: p.excerpt ?? '',
-    published: p.published,
-  }))
-
+import { articles, articleTopic } from '@/lib/site/articles'
+import { info, stories } from '@/content/pages'
+import { seo, Schema } from '@/lib/site/seo'
+import Library from '@/components/site/Library'
+import { Intro, End } from '@/components/site/Shared'
+const p = info('/blog')!
+export const metadata = seo(p)
+export const revalidate = false
+export const dynamic = 'force-static'
+export default async function Journal() {
+  const posts = await articles()
+  const items = posts.map((post) => {
+    const { slug, title, category, date, excerpt, readTime } = post
+    return {
+      slug,
+      title,
+      category,
+      date,
+      excerpt,
+      readTime,
+      art: stories.find((s) => s.path === articleTopic(post))?.art || ('doc' as const),
+    }
+  })
   return (
-    <QueryProvider>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
-      <BlogListClient initialPosts={initialPosts} />
-    </QueryProvider>
+    <>
+      <Schema
+        page={p}
+        extra={[
+          {
+            '@type': 'Blog',
+            name: 'Growmax Intelligence',
+            url: 'https://www.growmax.io/blog',
+            description: p.description,
+          },
+        ]}
+      />
+      <Intro
+        kicker="Growmax Intelligence"
+        title="The wholesale"
+        accent="field guide."
+        lead="Practical answers for the people who price products, visit buyers, plan stock and keep orders moving."
+      />
+      <Library items={items} />
+      <End />
+    </>
   )
 }

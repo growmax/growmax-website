@@ -1,33 +1,31 @@
-import type { Metadata } from 'next'
+import { signupUrl } from '@/lib/site/signup'
+import {info} from '@/content/pages'
+import {seo,Schema} from '@/lib/site/seo'
 import Link from 'next/link'
-
-export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Growmax privacy policy. Learn how we collect, use, and protect your data.',
-  alternates: { canonical: 'https://www.growmax.io/privacy' },
-}
+const page=info('/privacy')!
+export const metadata=seo(page)
 
 export default function Privacy() {
   return (
-    <div className="min-h-screen bg-white pt-16 selection:bg-growmax-red selection:text-white">
-      <section className="pt-16 pb-8 md:pt-24 md:pb-12 border-b border-gray-200 bg-grid-blueprint relative">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-transparent to-white pointer-events-none" />
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl relative z-10">
-          <div className="font-mono text-xs font-bold text-gray-500 uppercase tracking-widest mb-4 md:mb-6">Legal &amp; Compliance</div>
-          <h1 className="text-3xl md:text-6xl font-bold tracking-tighter text-growmax-black mb-4 uppercase">Privacy Policy</h1>
-          <div className="font-mono text-sm text-growmax-red uppercase tracking-widest">Last Updated: December 2026</div>
+    <div className="legal shell"><Schema page={page}/>
+      <section>
+        <div />
+        <div>
+          <div>Legal &amp; Compliance</div>
+          <h1>Privacy Policy</h1>
+          <div>Last Updated: December 2026</div>
         </div>
       </section>
 
-      <section className="py-10 md:py-16">
-        <div className="container mx-auto px-4 md:px-8 max-w-4xl">
-          <div className="prose prose-sm md:prose-base max-w-none prose-headings:font-bold prose-headings:tracking-tighter prose-headings:uppercase prose-headings:text-growmax-black prose-p:text-gray-600 prose-p:font-light prose-p:leading-relaxed prose-a:text-growmax-red">
-            <p className="font-mono text-xs md:text-sm uppercase bg-gray-50 p-3 md:p-4 border border-gray-200 mb-6 md:mb-8">
+      <section>
+        <div>
+          <div>
+            <p>
               At Growmax LLC, we are committed to full transparency about how we collect, use, and protect your data. This Privacy Policy explains our practices in clear language — no hidden fine print. — Growmax LLC, USA — hello@growmax.io
             </p>
 
             <h2>1. Overview</h2>
-            <p>This Privacy Policy applies to the Growmax Enterprise platform (&ldquo;Service&rdquo;), operated by Growmax LLC, a company registered in the United States of America. By using the Service, you agree to the collection and use of information in accordance with this policy.</p>
+            <p>This Privacy Policy applies to the Growmax platform (&ldquo;Service&rdquo;), operated by Growmax LLC, a company registered in the United States of America. By using the Service, you agree to the collection and use of information in accordance with this policy.</p>
             <p>This policy describes:</p>
             <ul>
               <li>What personal and business information we collect</li>
@@ -83,7 +81,7 @@ export default function Privacy() {
             </ul>
 
             <h2>3. Google OAuth &amp; Third-Party Authentication</h2>
-            <p>Growmax Enterprise supports Google Sign-In for convenient authentication. When you sign in with Google, we receive the following information:</p>
+            <p>Growmax supports Google Sign-In for convenient authentication. When you sign in with Google, we receive the following information:</p>
             <ul>
               <li>Email address</li>
               <li>Full name</li>
@@ -94,20 +92,20 @@ export default function Privacy() {
 
             <h2>4. Cookies, Local Storage &amp; Browser Data</h2>
             <p>We use browser storage mechanisms strictly for functional purposes. Below is a complete summary:</p>
-            <table className="w-full border border-gray-300 text-sm font-mono my-4">
+            <table>
               <thead>
-                <tr className="bg-gray-100">
-                  <th className="border border-gray-300 px-3 py-2 text-left">Storage Type</th>
-                  <th className="border border-gray-300 px-3 py-2 text-left">Data Stored</th>
-                  <th className="border border-gray-300 px-3 py-2 text-left">Purpose</th>
+                <tr>
+                  <th>Storage Type</th>
+                  <th>Data Stored</th>
+                  <th>Purpose</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td className="border border-gray-300 px-3 py-2">localStorage</td><td className="border border-gray-300 px-3 py-2">Access / refresh / session tokens</td><td className="border border-gray-300 px-3 py-2">Keeping you signed in</td></tr>
-                <tr><td className="border border-gray-300 px-3 py-2">localStorage</td><td className="border border-gray-300 px-3 py-2">Device fingerprint</td><td className="border border-gray-300 px-3 py-2">Trusted device recognition</td></tr>
-                <tr><td className="border border-gray-300 px-3 py-2">localStorage</td><td className="border border-gray-300 px-3 py-2">Branding preferences</td><td className="border border-gray-300 px-3 py-2">Faster page load</td></tr>
-                <tr><td className="border border-gray-300 px-3 py-2">localStorage</td><td className="border border-gray-300 px-3 py-2">Session activity timestamps</td><td className="border border-gray-300 px-3 py-2">Session timeout management</td></tr>
-                <tr><td className="border border-gray-300 px-3 py-2">Cookies</td><td className="border border-gray-300 px-3 py-2">Session identifiers (httpOnly)</td><td className="border border-gray-300 px-3 py-2">Secure session management</td></tr>
+                <tr><td>localStorage</td><td>Access / refresh / session tokens</td><td>Keeping you signed in</td></tr>
+                <tr><td>localStorage</td><td>Device fingerprint</td><td>Trusted device recognition</td></tr>
+                <tr><td>localStorage</td><td>Branding preferences</td><td>Faster page load</td></tr>
+                <tr><td>localStorage</td><td>Session activity timestamps</td><td>Session timeout management</td></tr>
+                <tr><td>Cookies</td><td>Session identifiers (httpOnly)</td><td>Secure session management</td></tr>
               </tbody>
             </table>
             <p>We do <strong>NOT</strong> use any third-party tracking, advertising, or analytics cookies. All browser storage is strictly functional.</p>
@@ -221,7 +219,7 @@ export default function Privacy() {
             <p>Our Data Protection Officer (DPO) can be reached at <a href="mailto:hello@growmax.io">hello@growmax.io</a>.</p>
 
             <h2>13. Children&apos;s Privacy</h2>
-            <p>Growmax Enterprise is not directed to individuals under the age of 16. We do not knowingly collect personal information from children.</p>
+            <p>Growmax is not directed to individuals under the age of 16. We do not knowingly collect personal information from children.</p>
 
             <h2>14. Changes to This Policy</h2>
             <p>We may update this Privacy Policy from time to time. For material changes, we will provide email notice at least 30 days before the changes take effect.</p>
@@ -232,7 +230,7 @@ export default function Privacy() {
               <li><strong>Location:</strong> United States of America</li>
               <li><strong>Email:</strong> <a href="mailto:hello@growmax.io">hello@growmax.io</a></li>
             </ul>
-            <p>See also our <Link href="/terms-of-service">Terms of Service</Link> or <a href="https://app.growmaxai.com/register" target="_blank" rel="noopener noreferrer">Create an Account</a> to get started.</p>
+            <p>See also our <Link href="/terms-of-service">Terms of Service</Link> or <a href={signupUrl()} target="_blank" rel="noopener noreferrer">Create an Account</a> to get started.</p>
           </div>
         </div>
       </section>

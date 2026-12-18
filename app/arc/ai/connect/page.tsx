@@ -1,5 +1,0 @@
-import { redirect } from 'next/navigation'
-
-export default function LegacyConnectPage() {
-  redirect('/minori-ai/connect')
-}
