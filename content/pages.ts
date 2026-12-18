@@ -69,6 +69,12 @@ export const hubs = [
     'Read the terms that apply when using the Growmax platform, including accounts, subscriptions and service access.',
   ],
   [
+    '/ai-quoting/benchmark',
+    'AI quoting benchmark',
+    'AI Quoting Benchmark for Industrial RFQs',
+    'Test AI quoting software with nine downloadable Excel and CSV enquiries. See all 21 product decisions, three errors and a scoring guide for distributors.',
+  ],
+  [
     '/compare/ai-assistants',
     'Growmax and AI assistants',
     'AI quoting with Growmax, ChatGPT, Claude, Gemini or Grok',

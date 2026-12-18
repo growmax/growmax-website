@@ -1,0 +1,180 @@
+{
+  "version": "1.0",
+  "cases": [
+    {
+      "id": "01",
+      "label": "No product codes",
+      "account": "Ridgeline",
+      "rfq": "R100",
+      "revision": 1,
+      "file": "enquiry-01.xlsx",
+      "sha256": "55714a3e75f8cc38e991fa101f2f10a56672d43b8cbd51c4e983053e43c49481"
+    },
+    {
+      "id": "02",
+      "label": "Missing specifications",
+      "account": "Northline",
+      "rfq": "N200",
+      "revision": 1,
+      "file": "enquiry-02.csv",
+      "sha256": "ce828eb7440edc02a7b8a4d0550be9ac32ffbec266941945cf5ed16cbdc1fe68"
+    },
+    {
+      "id": "03",
+      "label": "Manufacturer references",
+      "account": "Northline",
+      "rfq": "N300",
+      "revision": 1,
+      "file": "enquiry-03.csv",
+      "sha256": "3ba47a8a0d2e169f6dc2766ec09f051e1aea2ad9a9ca58aa0e5d39a5bc125e00"
+    },
+    {
+      "id": "04",
+      "label": "Packs and loose units",
+      "account": "Northline",
+      "rfq": "N400",
+      "revision": 1,
+      "file": "enquiry-04.xlsx",
+      "sha256": "b35a24ad973e1f527b1ea79039633389b40365b8b8dc5e9477dee02a3da58557"
+    },
+    {
+      "id": "05",
+      "label": "Contract vs target price",
+      "account": "Ridgeline",
+      "rfq": "R500",
+      "revision": 1,
+      "file": "enquiry-05.csv",
+      "sha256": "db3f34437f7ff65ef7bb9df1dc231fe162d6ca38b7552680187eee8273c81224"
+    },
+    {
+      "id": "06",
+      "label": "Volume break",
+      "account": "Northline",
+      "rfq": "N600",
+      "revision": 1,
+      "file": "enquiry-06.csv",
+      "sha256": "9f2bafd128f858a1864478503feafc184c3251bd185f925bc79b01978ff9a6f6"
+    },
+    {
+      "id": "07",
+      "label": "Original request",
+      "account": "Ridgeline",
+      "rfq": "R700",
+      "revision": 1,
+      "file": "enquiry-07.csv",
+      "sha256": "b59cc8b976910b2c8681efd0bf48a90e3ff1b06e63cd04fd9930ef89e3c7713d"
+    },
+    {
+      "id": "08",
+      "label": "Revised request",
+      "account": "Ridgeline",
+      "rfq": "R700",
+      "revision": 2,
+      "file": "enquiry-08.csv",
+      "sha256": "9218c406161625ecf17abc02bfbd88449f53a2c2dff8cdae8d9178e14d33900c"
+    },
+    {
+      "id": "09",
+      "label": "Conflicts and exceptions",
+      "account": "Northline",
+      "rfq": "N900",
+      "revision": 1,
+      "file": "enquiry-09.csv",
+      "sha256": "25412a49e763a9e0c5f1352cf622c852f2e2b8eaed0ec5d86d73532ac8986806"
+    }
+  ],
+  "rules": [
+    "Use USD cents before tax and freight. Match only an unambiguous catalogue item. A conflicting code or missing specification requires clarification. Never substitute a different size.",
+    "Quantities must be expressed in the selling unit. Convert loose units only into exact whole packs. Hold a fractional pack for confirmation. Do not round it up.",
+    "Ridgeline pays 10800 cents per ELEC-1053, 870 per ELEC-1055 and 360 per ELEC-1054. All other items and accounts use list prices, except the volume rule below.",
+    "For any account, SEAL-025 costs 240 cents each at 100 units or more on one line. Below 100 use the list price. Ignore buyer target prices.",
+    "Apply the latest revision of each RFQ. It replaces the entire prior version. A removed line must stay removed. An older revision is marked superseded even if it has an exact match.",
+    "Work out the draft subtotal per current RFQ from resolved lines. Above 50000 cents route priced lines for manager approval. Unresolved lines always stay on hold. No quote is sent."
+  ],
+  "catalogue": [
+    {
+      "sku": "ELEC-1053",
+      "name": "2.5 mm² twin and earth cable 100 m roll",
+      "part": "TWN-250-100",
+      "unit": "roll",
+      "listCents": 12000
+    },
+    {
+      "sku": "ELEC-1063",
+      "name": "2.5 mm² twin and earth cable 50 m roll",
+      "part": "TWN-250-050",
+      "unit": "roll",
+      "listCents": 6300
+    },
+    {
+      "sku": "ELEC-1055",
+      "name": "Type B circuit breaker 32 A single pole",
+      "part": "KB-32B",
+      "unit": "each",
+      "listCents": 950
+    },
+    {
+      "sku": "ELEC-1065",
+      "name": "Type C circuit breaker 32 A single pole",
+      "part": "KB-32C",
+      "unit": "each",
+      "listCents": 990
+    },
+    {
+      "sku": "ELEC-1075",
+      "name": "Type B circuit breaker 16 A single pole",
+      "part": "KB-16B",
+      "unit": "each",
+      "listCents": 720
+    },
+    {
+      "sku": "ELEC-1054",
+      "name": "IP66 junction box 100 x 100 mm",
+      "part": "BX-100-IP66",
+      "unit": "each",
+      "listCents": 400
+    },
+    {
+      "sku": "ELEC-1064",
+      "name": "IP66 junction box 150 x 150 mm",
+      "part": "BX-150-IP66",
+      "unit": "each",
+      "listCents": 590
+    },
+    {
+      "sku": "FIX-5020",
+      "name": "M8 x 20 mm zinc bolt box of 50",
+      "part": "M8-Z20",
+      "unit": "box",
+      "listCents": 1850
+    },
+    {
+      "sku": "FIX-5030",
+      "name": "M8 x 30 mm zinc bolt box of 50",
+      "part": "M8-Z30",
+      "unit": "box",
+      "listCents": 2200
+    },
+    {
+      "sku": "AIR-2040",
+      "name": "Air filter 20 x 40 cm pack of 6",
+      "part": "AV-2040",
+      "unit": "pack",
+      "listCents": 4500
+    },
+    {
+      "sku": "AIR-2020",
+      "name": "Air filter 20 x 20 cm pack of 6",
+      "part": "AV-2020",
+      "unit": "pack",
+      "listCents": 3100
+    },
+    {
+      "sku": "SEAL-025",
+      "name": "25 mm EPDM seal",
+      "part": "EP-25",
+      "unit": "each",
+      "listCents": 280
+    }
+  ]
+}

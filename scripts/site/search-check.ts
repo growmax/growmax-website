@@ -11,6 +11,7 @@ import {
   subtotalCents,
 } from '../../content/evidence'
 import { buyerGuides } from '../../content/buyer-guides'
+import { cases, kit, archive } from '../../content/quoting-benchmark'
 import { plans } from '../../content/pricing'
 import type { Article } from '../../lib/site/articles'
 import docs from '../../content/docs-paths.json'
@@ -26,6 +27,19 @@ async function get(path: string) {
   return r.text()
 }
 const issues: string[] = []
+const downloads = new Set([
+  factsPath,
+  sourceFile,
+  resultFile,
+  archive,
+  ...cases.map((c) => kit + c.file),
+  ...['inputs.json', 'observations.json', 'answers.json', 'catalogue.csv'].map((file) => kit + file),
+])
+for (const path of downloads) {
+  const response = await fetch(origin + path, { redirect: 'manual' })
+  assert.equal(response.status, 200, path)
+  assert.ok((await response.arrayBuffer()).byteLength > 0, path)
+}
 const expect = (condition: unknown, why: string) => {
   if (!condition) issues.push(why)
 }
@@ -183,7 +197,7 @@ async function worker() {
       const dest = url.pathname
       if (dest.startsWith('/docs/')) expect(knownDocs.has(dest), 'doc target ' + path + ' -> ' + dest)
       else if (
-        ![factsPath, sourceFile, resultFile].includes(dest) &&
+        !downloads.has(dest) &&
         !all.has(dest) &&
         !/^\/(minori\/|feed\.xml|signup|blog\/page\/)/.test(dest)
       )

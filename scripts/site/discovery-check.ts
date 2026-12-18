@@ -1,6 +1,7 @@
 // Run after the website build starts: node_modules/.bin/tsx scripts/site/discovery-check.ts
 import assert from 'node:assert/strict'
 import { load } from 'cheerio'
+import { benchmarkPath, summary, archive, kit } from '../../content/quoting-benchmark'
 import { evidence, factsPath, sourceFile, resultFile, subtotalCents } from '../../content/evidence'
 import { features } from '../../content/features'
 import { approvalFAQ, priceFAQ } from '../../content/featurePages'
@@ -119,6 +120,9 @@ for (const [name, text, urls] of [
       text.includes(task + ' · ' + fee + (fee === 1 ? ' credit' : ' credits') + ' each'),
       name + ' ' + task,
     )
+  assert.ok(text.includes(summary) && urls.includes(BASE_URL + benchmarkPath))
+  const benchmarkDownloads = [archive, ...['inputs', 'observations', 'answers'].map((n) => kit + n + '.json')]
+  for (const file of benchmarkDownloads) assert.ok(urls.includes(BASE_URL + file))
   const listed = new Set(urls)
   for (const url of expected) assert.ok(listed.has(url), name + ' missing ' + url)
   for (const url of listed) {
@@ -127,6 +131,7 @@ for (const [name, text, urls] of [
     assert.ok(
       records.has(url) ||
         downloads.has(url) ||
+        benchmarkDownloads.includes(url.slice(BASE_URL.length)) ||
         (Object.hasOwn(evidence, pathname) && url === BASE_URL + pathname + '#worked-example') ||
         ['/llms.txt', '/llms-full.txt', '/feed.xml', '/sitemap.xml'].includes(pathname),
       name + ' stale ' + url,
