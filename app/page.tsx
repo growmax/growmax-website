@@ -103,8 +103,8 @@ export default function Home() {
               customer app.
             </p>
             <div className="pair hero-buttons">
-              <a className="solid" href={showWorkspace ? workflow('enquiry', true) : '#watch-enquiry'}>
-                {showWorkspace ? 'Try a quote' : 'Watch Minori quote'} <ArrowDown />
+              <a className="solid" href={showWorkspace ? '#workspace' : '#watch-enquiry'}>
+                {showWorkspace ? 'Try the real app' : 'Watch Minori quote'} <ArrowDown />
               </a>
               <a className="outline" href="/demo">
                 Book a demo
@@ -117,7 +117,7 @@ export default function Home() {
         <Pin left />
         <Pin />
       </HeroScene>
-      {showWorkspace ? <Workspace /> : <ProductTour />}
+      {showWorkspace ? <Workspace initial="draft" /> : <ProductTour />}
       <CustomerStrip />
       <KnowledgeExample />
       <Walkthrough home />

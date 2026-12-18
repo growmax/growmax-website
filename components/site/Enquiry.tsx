@@ -47,7 +47,7 @@ export default function Enquiry({ onCreated, onBalance, left }: Props) {
       warn(
         e instanceof Error && !(e instanceof TypeError) && e.name !== 'TimeoutError'
           ? e.message
-          : 'The local workspace did not respond. Check the Quotes tab before retrying a save.',
+          : 'The sample workspace did not respond. Check the Quotes tab before retrying a save.',
       )
     } finally {
       lock.current = false
@@ -330,8 +330,8 @@ export default function Enquiry({ onCreated, onBalance, left }: Props) {
       )}
       {!reading && (
         <p className="disclosure">
-          Use fictional data only. Minori reads this file locally. A description list, including the sample,
-          uses one preview message. Exact SKU lists use none. One sheet, up to 25 items and 500 KB.
+          Use fictional data only. Minori sends item descriptions to an AI provider. This uses one message.
+          Exact product codes use none. One sheet, up to 25 items and 500 KB.
         </p>
       )}
     </div>

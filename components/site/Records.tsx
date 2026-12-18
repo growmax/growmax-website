@@ -1,7 +1,7 @@
 'use client'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Box, FileText, ShoppingBag, ReceiptText, ArrowUpRight, X, ArrowRight } from 'lucide-react'
-import { previewOrigin } from '@/lib/site/enquiry'
+import { connectFrame, previewOrigin } from '@/lib/site/visit'
 const records = [
   {
     label: 'Catalogue',
@@ -31,8 +31,22 @@ const records = [
 export function Records() {
   const [index, select] = useState<number | null>(null)
   const modal = useRef<HTMLDialogElement>(null)
+  const frame = useRef<HTMLIFrameElement>(null)
+  const [unavailable, setUnavailable] = useState(false)
+  useEffect(() => {
+    function message(e: MessageEvent) {
+      if (!frame.current || e.origin !== previewOrigin || e.source !== frame.current.contentWindow) return
+      if (e.data?.action === 'enquiry') location.assign('/#try-enquiry')
+      if (e.data?.exit) modal.current?.close()
+      if (e.data?.expired) setUnavailable(true)
+      if (e.data?.growmaxReady) connectFrame(frame.current, e).catch(() => setUnavailable(true))
+    }
+    window.addEventListener('message', message)
+    return () => window.removeEventListener('message', message)
+  }, [])
   const current = records[index ?? 0]
   function show(i: number) {
+    setUnavailable(false)
     select(i)
     if (!modal.current?.open) modal.current?.showModal()
   }
@@ -70,15 +84,22 @@ export function Records() {
               {label}
             </button>
           ))}
-          <a href={previewOrigin + current.path} target="_blank" rel="noopener">
+          <a href={'/#try-' + ['products', 'quote', 'order', 'invoice'][index ?? 0]}>
             Open app <ArrowUpRight />
           </a>
         </div>
-        <p>{current.task} Any changes stay in the local demo.</p>
-        {index !== null && (
+        <p>{current.task} Nothing is sent to customers.</p>
+        {unavailable && (
+          <p>
+            Couldn’t open your private workspace. <a href="/#try-overview">Start again in Growmax</a>
+          </p>
+        )}
+        {!unavailable && index !== null && (
           <iframe
             name="growmax-live"
             key={current.path}
+            ref={frame}
+            sandbox="allow-scripts allow-same-origin allow-forms allow-downloads"
             title={'Growmax ' + current.label}
             src={previewOrigin + current.path}
             referrerPolicy="no-referrer"

@@ -38,15 +38,23 @@ try {
     const res = await fetch(baseURL + path)
     assert.equal(res.status, 200)
     const $ = load(await res.text())
-    assert.equal(
-      $('iframe[name="growmax-live"],#workspace,#records,a[href*="#try-"],a[href^="/signup"]').length,
-      0,
-      path,
-    )
+    assert.equal($('iframe[src*="127.0.0.1"],a[href*="127.0.0.1"],a[href^="/signup"]').length, 0, path)
+    if (path === '/') {
+      assert.equal($('#workspace iframe[name="growmax-live"]').length, 1)
+      assert.match($('#workspace h2').text(), /real Growmax app/)
+      assert.ok($('a[href="#workspace"]').length)
+      assert.ok($('a[href="#try-enquiry"]').length)
+    }
+    for (const frame of $('iframe[name="growmax-live"][src]').toArray())
+      assert.equal(new URL($(frame).attr('src')).origin, 'https://growmax-demo-production.up.railway.app')
     assert.equal($('header a.solid').attr('href'), portal, path)
     assert.equal($('header nav a[href="/pricing"]').length, 1, path)
     for (const el of $('a[href^="#"]').toArray()) {
       const id = $(el).attr('href').slice(1)
+      if (id.startsWith('try-')) {
+        assert.equal($('#workspace').length, 1, path + '#' + id)
+        continue
+      }
       if (id) assert.ok($('[id="' + id + '"]').length, path + '#' + id)
     }
   }
@@ -95,7 +103,7 @@ try {
   }
   assert.deepEqual(errors, [])
   console.log(
-    'Public build, plan destinations, browser navigation and select insets passed. Local workspace is absent.',
+    'Public build, plan destinations, browser navigation and select insets passed. Hosted demo links verified. Local preview URLs are absent.',
   )
 } finally {
   await browser.close()
