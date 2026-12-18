@@ -1,3 +1,6 @@
+import { localWorkspace } from './workflow'
+import { previewOrigin, visit } from './visit'
+
 export type Line = { sku: string; qty: number }
 export type Match = Line & { label: string; reason: string }
 export type Reading = {
@@ -13,12 +16,14 @@ export type Review = {
   total: string
 }
 export type RecordLink = { id: string; quoteNumber: string; status: string; totalAmount: number }
-export const previewOrigin = process.env.NEXT_PUBLIC_GROWMAX_PREVIEW === '1' ? 'http://127.0.0.1:4811' : ''
-async function request<T>(body: object, ms = 20000): Promise<T> {
-  if (!previewOrigin) throw Error('The sample workspace is unavailable.')
+async function request<T>(body: object, ms = 45000): Promise<T> {
+  const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-Growmax-Preview': '1' }
+  if (!localWorkspace) headers['X-Growmax-Visit'] = (await visit()).token
   const response = await fetch(previewOrigin + '/demo/enquiry', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Growmax-Preview': '1' },
+    headers,
+    credentials: 'omit',
+    redirect: 'error',
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(ms),
   })

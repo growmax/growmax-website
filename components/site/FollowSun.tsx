@@ -44,10 +44,10 @@ function season(start: number, step: number) {
 const source = '#knowledge-hub'
 
 function actions(key: Opening) {
-  const demo = showWorkspace ? workflow('enquiry', true) : '#product-quote'
+  const demo = showWorkspace ? '#workspace' : '#product-quote'
   const work = {
     href: demo,
-    label: showWorkspace ? 'Try a quote' : 'See the quote',
+    label: showWorkspace ? 'Try the real app' : 'See the quote',
   }
   const hub = { href: source, label: 'How Minori knows' }
   if (key === 'marketing')
@@ -59,7 +59,14 @@ function actions(key: Opening) {
       work,
     ]
   if (key === 'knowledge') return [{ href: source, label: 'Test the rule' }, work]
-  if (key === 'reorder') return [{ href: '#watch-reorder', label: 'See the reorder' }, work]
+  if (key === 'reorder')
+    return [
+      {
+        href: showWorkspace ? '#try-reorder' : '#watch-reorder',
+        label: showWorkspace ? 'Check reorders' : 'See the reorder',
+      },
+      work,
+    ]
   if (key === 'commerce') return [{ href: '/b2b-ecommerce', label: 'See the store' }, work]
   if (key === 'reps') return [work, { href: '/sales-rep-app', label: 'For sales reps' }]
   if (key === 'sap') return [{ href: '/sap-integration', label: 'Explore SAP' }, work]
@@ -134,7 +141,7 @@ export function FollowSun() {
   const knowledge = stop.job === 'rule'
   const marketing = stop.job === 'marketing'
   const team = stop.job === 'team'
-  const watch = '#watch-reorder'
+  const watch = showWorkspace ? '#try-reorder' : '#watch-reorder'
   const left = team
     ? ['/ai-teammates/sales', 'Sales', 'For your sales team', 'Explore repeat quotes']
     : marketing

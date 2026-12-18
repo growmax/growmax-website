@@ -41,7 +41,7 @@ import { PriceExample, ApprovalExample } from './Examples'
 import { Records } from './Records'
 
 // Keep each example on the buying journey it illustrates. The sample records
-// only run in the local workspace. Public pages always have an HTML walkthrough.
+// use the isolated application. Keep the HTML walkthrough available on preview builds.
 const productPricing = new Set([
   '/b2b-ecommerce',
   '/sales-rep-app',
