@@ -1,34 +1,29 @@
 'use client'
-import { useEffect } from 'react'
-import { trackEvent } from '@/lib/analytics'
-import { signupUrl } from '@/lib/site/signup'
+import { useEffect, useState } from 'react'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
+import { track } from '@vercel/analytics'
 
-// One event per outbound signup click. Do not claim a completed account or payment.
-// Only controlled labels and plan IDs are emitted, never URL parameters or form values.
+// The shared script handles Google events once across the site and docs.
 export default function SignupEvents() {
+  const [allowed, setAllowed] = useState(false)
   useEffect(() => {
-    const portal = new URL(signupUrl())
-    function record(event: MouseEvent) {
-      if (event.defaultPrevented || !(event.target instanceof Element)) return
-      const link = event.target.closest('a')
-      if (!link || link.origin !== portal.origin || link.pathname !== portal.pathname) return
-      const plan = new URL(link.href).searchParams.get('plan')
-      if (link.href !== signupUrl(plan)) return
-      const type =
-        location.pathname === '/'
-          ? 'home'
-          : location.pathname.startsWith('/blog/')
-            ? 'article'
-            : location.pathname.startsWith('/comparisons/')
-              ? 'comparison'
-              : location.pathname === '/pricing'
-                ? 'pricing'
-                : 'page'
-      const placement = link.dataset.signup || (link.closest('.prose') ? 'article_text' : 'other')
-      trackEvent('signup_click', { page_type: type, placement, plan: plan ?? 'default' })
+    const sync = () => setAllowed(window.growmaxAnalyticsAllowed === true)
+    const click = (event: Event) => {
+      if (window.growmaxAnalyticsAllowed) track('signup_click', (event as CustomEvent).detail)
     }
-    document.addEventListener('click', record)
-    return () => document.removeEventListener('click', record)
+    window.addEventListener('growmax:consent', sync)
+    window.addEventListener('growmax:signup-click', click)
+    sync()
+    return () => {
+      window.removeEventListener('growmax:consent', sync)
+      window.removeEventListener('growmax:signup-click', click)
+    }
   }, [])
-  return null
+  return allowed ? (
+    <>
+      <Analytics beforeSend={(event) => ({...event, url:event.url.split(/[?#]/)[0]})} />
+      <SpeedInsights beforeSend={(event) => ({...event, url:event.url.split(/[?#]/)[0]})} />
+    </>
+  ) : null
 }

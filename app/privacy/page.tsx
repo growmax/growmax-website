@@ -91,7 +91,7 @@ export default function Privacy() {
             <p>We do <strong>NOT</strong> receive or store your Google password. We do <strong>NOT</strong> access your Google Drive, Gmail, Calendar, or any other Google services. You can revoke Growmax&apos;s access at any time via your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account permissions</a>.</p>
 
             <h2>4. Cookies, Local Storage &amp; Browser Data</h2>
-            <p>We use browser storage mechanisms strictly for functional purposes. Below is a complete summary:</p>
+            <p>Growmax uses essential storage to operate your account and remember your privacy choice. You can use our website, read documentation, sign up and pay with optional analytics turned off.</p>
             <table>
               <thead>
                 <tr>
@@ -108,7 +108,10 @@ export default function Privacy() {
                 <tr><td>Cookies</td><td>Session identifiers (httpOnly)</td><td>Secure session management</td></tr>
               </tbody>
             </table>
-            <p>We do <strong>NOT</strong> use any third-party tracking, advertising, or analytics cookies. All browser storage is strictly functional.</p>
+            <h3 id="analytics">Optional website and documentation analytics</h3>
+            <p>We ask first. If you allow analytics, we use Google Analytics 4 to understand visits and Vercel to measure website performance and interactions. Google uses first-party cookies to recognise a browser. We remember your choice for 180 days in this browser and use tab storage to remember the first page of your visit.</p>
+            <p>When you follow a signup link, we can associate your first page, signup page and button with a completed registration and the first paid subscription. Our private attribution service keeps a pseudonymous link to the account for up to 90 days. We send Google the browser and session identifiers, public page paths, selected plan and first payment details including a random-looking transaction reference, amount, tax and currency. These events exclude your name, email, company, workspace ID, card details and Stripe customer ID. We disable advertising features for this measurement.</p>
+            <p>Choose <a href="#analytics" data-analytics-preferences="">Analytics preferences</a> here or in the footer to change your choice. We respect Global Privacy Control and Do Not Track. Turning analytics off stops future measurement in this browser and requests removal of its stored attribution links. It does not erase events already shared with analytics providers, which follow their separate retention settings.</p>
 
             <h2>5. How We Use Your Information</h2>
             <p>We use the information we collect to:</p>
@@ -132,6 +135,7 @@ export default function Privacy() {
             <h2>6. Third-Party Services</h2>
             <p>We integrate with the following third-party services to operate the platform:</p>
             <ul>
+              <li><strong>Google Analytics and Vercel</strong> — Optional public website analytics and performance measurement. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a> and <a href="https://vercel.com/legal/privacy-policy">Vercel’s privacy policy</a>.</li>
               <li><strong>Google Identity Services</strong> — Used for authentication (Google Sign-In). See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&apos;s Privacy Policy</a>.</li>
               <li><strong>Postmark / ActiveCampaign</strong> — Used for transactional email delivery.</li>
               <li><strong>Cloud Object Storage (S3-compatible)</strong> — Used for file storage (product images, documents, logos).</li>

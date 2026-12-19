@@ -3,8 +3,6 @@ import { Signup } from '@/components/site/Signup'
 import SignupEvents from '@/components/site/SignupEvents'
 import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
 import Nav from '@/components/site/Nav'
 import { JsonLd, organization, identity } from '@/lib/site/seo'
 import { BASE_URL } from '@/lib/seo/indexableRoutes'
@@ -86,16 +84,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body id="top">
         {analytics && (
           <>
-            <Script
-              id="gtm"
-              strategy="lazyOnload"
-            >{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WGDCWGV');`}</Script>
-            <noscript>
-              <iframe hidden src="https://www.googletagmanager.com/ns.html?id=GTM-WGDCWGV" />
-            </noscript>
-            <Analytics />
+            <Script src="/growmax-insights.v1.js" strategy="afterInteractive" />
             <SignupEvents />
-            <SpeedInsights />
           </>
         )}
         <JsonLd
@@ -138,6 +128,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="copyright">
             <span>© {new Date().getFullYear()} Growmax</span>
             <a href="/privacy">Privacy</a>
+            {analytics && <a href="/privacy#analytics" data-analytics-preferences="">Analytics preferences</a>}
             <a href="/terms-of-service">Terms</a>
             <a href="/feed.xml">RSS</a>
             <a href="#top">
