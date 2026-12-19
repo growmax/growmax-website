@@ -4,6 +4,7 @@ type AnalyticsData = Record<string, string | number | boolean>
 
 declare global {
   interface Window {
+    growmaxAnalyticsAllowed?: boolean
     dataLayer?: Array<Record<string, unknown> | IArguments>
     umami?: {
       track(name: string, data?: AnalyticsData): void
@@ -11,15 +12,13 @@ declare global {
   }
 }
 
-// Use the existing Google tag in GTM-WGDCWGV. Its GA4 click trigger targets
-// a legacy CSS class. A dataLayer object alone never reaches this stream.
-// The Google command queue expects an arguments object, even before tag load.
+// Use the consented Google tag's command queue, including before tag load.
 function googleEvent(..._args: ['event', 'generate_lead' | 'signup_click', AnalyticsData]) {
   window.dataLayer?.push(arguments)
 }
 
 export function trackEvent(name: string, data?: AnalyticsData): void {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined' || window.growmaxAnalyticsAllowed !== true) return
 
   try {
     window.umami?.track(name, data)

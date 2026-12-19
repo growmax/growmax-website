@@ -8,6 +8,13 @@ const portal = 'https://signup.growmaxai.com/'
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined })
 try {
   const page = await browser.newPage({ baseURL, reducedMotion: 'reduce' })
+  // Explicit opt-in. Network filtering below still blocks all third-party analytics and POSTs.
+  await page.addInitScript((origin) => {
+    if (window !== window.top || location.origin !== origin) return
+    localStorage.setItem('growmax.analytics.1', JSON.stringify({
+      allowed:true, receipt:crypto.randomUUID(), expires:Date.now()+600000,
+    }))
+  }, baseURL)
   const errors = []
   const checkPortal = process.env.CHECK_SIGNUP_PORTAL === '1'
   await page.route('**/*', (route) => {
