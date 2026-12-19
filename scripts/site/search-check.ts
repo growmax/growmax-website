@@ -122,6 +122,12 @@ async function worker() {
       }
     })
     if (path.startsWith('/blog/')) {
+      $('article img[src^="/journal/"]').each((_, img) => {
+        expect(
+          Number($(img).attr('width')) > 0 && Number($(img).attr('height')) > 0,
+          'article image missing dimensions ' + path,
+        )
+      })
       const intro = $('article header a[data-signup="article_intro"]')
       const plan = $('article .nextstep a[data-signup="article_plan"]')
       expect(

@@ -5,6 +5,10 @@ import { review } from './review'
 import { cache } from 'react'
 import journal from '@/content/published-journal.json'
 import media from '@/content/media.json'
+// The archived journal images are all 1344 × 768. Reserve their space before
+// lazy loading so following an article link cannot move the signup controls.
+const journalImages = new Set<string>(Object.values(media))
+
 export type Article = {
   id: number
   slug: string
@@ -35,15 +39,19 @@ function clean(html: string) {
     allowedSchemes: ['mailto', 'http', 'https'],
     allowProtocolRelative: false,
     transformTags: {
-      img: (tagName, a) => ({
-        tagName,
-        attribs: {
-          ...a,
-          src: (media as Record<string, string>)[a.src] || a.src,
-          loading: 'lazy',
-          decoding: 'async',
-        },
-      }),
+      img: (tagName, a) => {
+        const src = (media as Record<string, string>)[a.src] || a.src
+        return {
+          tagName,
+          attribs: {
+            ...(journalImages.has(src) ? { width: '1344', height: '768' } : {}),
+            ...a,
+            src,
+            loading: 'lazy',
+            decoding: 'async',
+          },
+        }
+      },
       a: (tagName, a) => ({
         tagName,
         attribs: {
