@@ -7,7 +7,10 @@ import { bodySections, review } from '../../lib/site/review'
 import snapshot from '../../content/published-journal.json'
 
 // Next aliases server-only to its empty package in the React server runtime.
-assert(process.execArgv.includes('--conditions=react-server') || process.env.NODE_OPTIONS?.includes('--conditions=react-server'))
+assert(
+  process.execArgv.includes('--conditions=react-server') ||
+    process.env.NODE_OPTIONS?.includes('--conditions=react-server'),
+)
 const alias = registerHooks({
   resolve(specifier, context, next) {
     return next(specifier === 'server-only' ? 'next/dist/compiled/server-only/empty.js' : specifier, context)
@@ -38,7 +41,7 @@ globalThis.fetch = async (target) => {
   const batch = rows.slice(offset, offset + Number(q.get('limit')))
   const summaries = q.get('select[sections]') === 'false'
   return Response.json({
-    docs: batch.map((r) => summaries ? { ...r, sections: undefined } : r),
+    docs: batch.map((r) => (summaries ? { ...r, sections: undefined } : r)),
     hasNextPage: offset + batch.length < rows.length,
     totalDocs: rows.length,
   })
@@ -51,7 +54,30 @@ for (const row of hosted) {
   assert.deepEqual(row, p, row.slug)
   const guide = review(row)
   const expected = snapshot.find((s) => s.slug === row.slug)!
-  assert.deepEqual(row.sections, expected.sections, 'HTML normalization changed ' + row.slug)
+  // The archive is immutable. Only these historical invitations and the
+  // intrinsic dimensions of journal images may differ in public HTML.
+  const sections = expected.sections.map((section) => ({
+    ...section,
+    content: section.content
+      .replaceAll('<img src="/journal/', '<img width="1344" height="768" src="/journal/')
+      .replace(
+        '<a href="/demo" rel="noopener">book a demo</a>',
+        '<a href="https://signup.growmaxai.com/">sign up for Growmax</a>',
+      )
+      .replace(
+        '<a href="/demo" rel="noopener">Book a demo</a>',
+        '<a href="https://signup.growmaxai.com/">Sign up for Growmax</a>',
+      )
+      .replace(
+        '<a href="/demo" rel="noopener">Request a Demo</a>',
+        '<a href="https://signup.growmaxai.com/">sign up for Growmax</a>',
+      )
+      .replace(
+        'Bring that order to a <a href="/demo" rel="noopener">Growmax demo</a>',
+        'Check those fields in the <a href="/sap-integration#sample-order">SAP order example</a>',
+      ),
+  }))
+  assert.deepEqual(row.sections, sections, 'HTML normalization changed ' + row.slug)
   if (row.sections[0]?.headingId === 'growmax-answer') {
     assert(guide && bodySections(row).length === row.sections.length - 2, row.slug)
     guides++
@@ -61,7 +87,7 @@ const edited = docs.find((d) => d.sections[0]?.headingId === 'growmax-answer')!
 edited.title = 'A revised guide'
 edited.sections[0].content = '<p>An editor can change this answer.</p>'
 edited.updatedAt = '2026-12-21T00:00:00.000Z'
-const rendered = await findArticle(edited.slug) as Article
+const rendered = (await findArticle(edited.slug)) as Article
 assert.equal(rendered.title, edited.title)
 assert.equal(review(rendered)?.answer, 'An editor can change this answer.')
 assert.equal(rendered.updatedAt, edited.updatedAt)
