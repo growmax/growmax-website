@@ -114,6 +114,10 @@ export const quoteTerms = `Extracting an enquiry document costs ${extraction} cr
 
 export const pricingFAQ = [
   [
+    'When do I pay for Growmax?',
+    'Choose a plan, select your data region and verify your email. Once your workspace is ready, sign in and confirm your plan under Settings → Organization. Pay through Stripe Checkout to activate your subscription and monthly Minori credits. Prices are in USD, plus applicable taxes.',
+  ],
+  [
     'How much does Growmax B2B ecommerce cost?',
     `Plans start with ${monthly(soloPlan)} for one seller. A team of six with 180 active buyers and a single warehouse can use ${monthly(commercePlan)} for online orders and rep orders. Both include the B2B store, customer app, sales rep app and Minori. Compare approval and integration needs before choosing.`,
   ],

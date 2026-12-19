@@ -76,7 +76,7 @@ export default async function Page({ params }: Props) {
           kicker="Growmax pricing"
           title="Growmax plans"
           accent="and pricing."
-          lead="Every plan includes Minori. Compare monthly prices, team sizes and the tools you need to sell."
+          lead="Every plan includes Minori. Create your workspace first, then pay through Stripe to activate your plan."
         />
         <Pricing />
         <FAQ questions={pricingFAQ} />

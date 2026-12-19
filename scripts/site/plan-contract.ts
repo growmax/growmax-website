@@ -1,7 +1,7 @@
 // Pass the API checkout and onboarding checkout as arguments when using worktrees.
 import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
-import { signupUrl } from '../../lib/site/signup'
+import { signupClickPlan, signupUrl } from '../../lib/site/signup'
 import { plans, topUps, packs, rates } from '../../content/pricing'
 
 async function check() {
@@ -21,6 +21,12 @@ async function check() {
   for (const [i, p] of plans.entries()) {
     const url = new URL(signupUrl(p.name))
     assert.equal(url.origin, 'https://signup.growmaxai.com')
+    const slug = p.name.toLowerCase()
+    assert.equal(signupClickPlan(url.href), slug)
+    assert.equal(signupClickPlan(url.href + '&_gl=1*example'), slug)
+    assert.equal(signupClickPlan(url.href + '&plan=solo'), null)
+    assert.equal(signupClickPlan(url.href + '&_gl=1&email=private'), null)
+    assert.equal(signupClickPlan(url.href.replace('signup.', 'other.')), null)
     const choice = planFromSearch(url.search)
     const key = PUBLIC_PLANS[i]
     const api = PLAN_LIMITS[key]
@@ -60,6 +66,8 @@ async function check() {
     assert.equal(resolvePlanFeatures('SETUP', { requestedPlan: key }, null, []).webhooks, false)
     assert.equal(resolvePlanFeatures(key, null, 'canceled', []).salesOrders, false)
   }
+  assert.equal(signupClickPlan(signupUrl() + '?_gl=1*example'), 'default')
+  assert.equal(signupClickPlan(signupUrl() + '?plan=unknown'), null)
   assert.equal(signupUrl('enterprise'), signupUrl())
   assert.deepEqual(topUps, [
     { credits: 1000, price: 49 },
