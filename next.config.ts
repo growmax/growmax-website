@@ -58,6 +58,19 @@ const nextConfig: NextConfig = {
       { source: '/developers', destination: '/docs/developers/', permanent: true },
       { source: '/api-docs', destination: '/docs/api/graphql/', permanent: true },
       { source: '/api-reference', destination: '/docs/api/graphql/', permanent: true },
+      // The generated reference no longer publishes these retired Bid Desk operations and types.
+      // Send old bookmarks to the maintained Bid Desk integration guide, never a different API type.
+      ...[
+        'graphql/types/enums/bid-desk-answer-status',
+        'graphql/types/enums/bid-catch-up-status',
+        'graphql/types/objects/bid-desk-answer',
+        'graphql/operations/queries/bid-desk-recent-answers',
+        'rest/growmax-arc-service-api',
+      ].flatMap((path) => {
+        const source = '/docs/api/' + path
+        const destination = path.startsWith('rest/') ? '/docs/api/rest/' : '/docs/developers/graphql/bid-desk/'
+        return [source, source + '/'].map((from) => ({ source: from, destination, permanent: true }))
+      }),
       // Only the 16 API pages retired in the corresponding docs release.
       ...[
         'operations/mutations/create-menu',

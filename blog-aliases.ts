@@ -4,6 +4,11 @@ import { gscIndexingRedirects } from './gsc-indexing-redirects'
 // Only retired slugs belong in the static redirect manifest.
 export const indexingRedirects = [
   ...gscIndexingRedirects,
+  ...['/blog/just-in-', '/blog/just-in-time-inventory-'].map((source) => ({
+    source,
+    destination: '/blog/just-in-time-inventory-jit',
+    permanent: true,
+  })),
   {
     source: '/blog/integrating-third-party-apps-sap-ecc',
     destination:
