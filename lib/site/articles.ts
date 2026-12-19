@@ -1,6 +1,7 @@
 import 'server-only'
 import sanitize from 'sanitize-html'
 import { signupUrl } from './signup'
+import { guideLastModified } from '@/content/guide-tests'
 import { review } from './review'
 import { cache } from 'react'
 import journal from '@/content/published-journal.json'
@@ -83,6 +84,10 @@ function clean(html: string) {
         ' up for Growmax</a>',
     )
 }
+// A worked example shipped on the public site can postdate the CMS revision.
+function publishedPage(post: Article): Article {
+  return { ...post, updatedAt: new Date(guideLastModified(post)).toISOString() }
+}
 function article(d: Doc): Article {
   return {
     id: d.sourceId ?? d.id,
@@ -116,7 +121,7 @@ async function get(page = 1, slug?: string, summary = false) {
       docs: items.map((p) => ({
         ...p,
         sections: summary ? [] : p.sections.map((s) => ({ ...s, content: clean(s.content) })),
-      })),
+      })).map(publishedPage),
       more: false,
       total: items.length,
     }
@@ -142,7 +147,7 @@ async function get(page = 1, slug?: string, summary = false) {
   return {
     docs: data.docs
       .filter((d) => d._status === 'published')
-      .map((d) => article({ ...d, sections: d.sections || [] })),
+      .map((d) => publishedPage(article({ ...d, sections: d.sections || [] }))),
     more: data.hasNextPage,
     total: data.totalDocs,
   }

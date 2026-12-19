@@ -116,7 +116,10 @@ export function KnowledgeExample() {
         </div>
       </div>
       <div className="kh-caption">
-        <span>Illustrative rule · Automatic quoting from Knowledge Hub is in development.</span>
+        <span>
+          Illustrative rule · Automatic quoting from Knowledge Hub is in development.{' '}
+          <a href="/ai-quoting/benchmark">See the AI quoting benchmark <ArrowRight /></a>
+        </span>
         <a href={showWorkspace ? '#try-enquiry' : '#watch-enquiry'}>
           {showWorkspace ? 'Try a sample enquiry' : 'Watch a full enquiry'}{' '}
           {showWorkspace ? <ArrowRight /> : <ArrowDown />}

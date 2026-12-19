@@ -146,7 +146,7 @@ export default function Home() {
                 </span>
               </a>
               <a href={path} className="readlink">
-                See how it works <ChevronRight />
+                {task === 'enquiry' ? 'Explore AI quoting software' : task === 'quiet' ? 'Explore marketing with Minori' : 'Explore stock planning'} <ChevronRight />
               </a>
             </div>
           ))}
@@ -199,8 +199,9 @@ export default function Home() {
         <div>
           <h2>How would your team price this order?</h2>
           <p>
-            Change a variant, test a break quantity or take a request through approval. Explore what’s
-            possible in Growmax.
+            See how <a href="/b2b-pricing">customer-specific pricing</a> changes a ten-reel order.
+            Then follow the <a href="/quote-management">quote</a> through a revision and test
+            {' '}<a href="/order-approvals">a buyer’s approval limit</a>.
           </p>
         </div>
         <a className="solid" href="/features">

@@ -1,4 +1,5 @@
 import { answerId, bodySections, nextId, review } from '@/lib/site/review'
+import { guideTest } from '@/content/guide-tests'
 import anchorMap from '@/content/journal-anchors.json'
 import { notFound } from 'next/navigation'
 import { articles, findArticle, articleTopic, type Article } from '@/lib/site/articles'
@@ -18,7 +19,9 @@ export async function generateStaticParams() {
 }
 export async function generateMetadata({ params }: Props) {
   const a = await findArticle((await params).slug)
-  return a ? seo(details(a), a) : { title: 'Article not found | Growmax', robots: { index: false } }
+  const guide = a && guideTest(a)
+  if (a) return seo(guide ? { ...details(a), title: guide.title, description: guide.description } : details(a), a)
+  return { title: 'Article not found | Growmax', robots: { index: false } }
 }
 export default async function Post({ params }: Props) {
   const { slug } = await params
@@ -40,6 +43,7 @@ export default async function Post({ params }: Props) {
     Number(a.category === b.category)
   related.sort((x, y) => score(y) - score(x) || x.slug.localeCompare(y.slug))
   const sections = bodySections(a)
+  const guide = guideTest(a)
   // Preserve inbound fragment links to retired headings, without restoring outdated claims.
   const ids = new Set(a.sections.map((s) => s.headingId))
   const aliases = (anchorMap as Record<string, Record<string, string[]>>)[slug] ?? {}
@@ -117,6 +121,19 @@ export default async function Post({ params }: Props) {
                 {anchors(s.headingId)}
                 {s.heading && <h2>{s.heading}</h2>}
                 <div dangerouslySetInnerHTML={{ __html: s.content }} />
+                {i === 0 && guide && (
+                  <div className="guide-test">
+                    <h3>{guide.question}</h3>
+                    <p>{guide.example}</p>
+                    <div>
+                      {guide.links.map(([href, label]) => (
+                        <a href={href} key={href}>
+                          {label} <ArrowRight aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </section>
             ))}
             <div className="nextstep" id={revision ? nextId : undefined}>

@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
+import docsPaths from './content/docs-paths.json'
+
+// Only redirect published pages. Assets, downloads, unknown paths and retired API routes
+// must retain their own responses. This list is the same one verified against the docs sitemap.
+const documentation = new Set(docsPaths)
 
 // Product documentation is published as a subfolder of this site — www.growmax.io/docs — so its
 // pages and the links to them build growmax.io's search standing. The pages themselves are built
@@ -39,6 +44,11 @@ export async function middleware(request: NextRequest) {
 
   const isDocs = pathname === '/docs' || pathname.startsWith('/docs/')
   if (isDocs) {
+    if ((request.method === 'GET' || request.method === 'HEAD') && documentation.has(pathname + '/')) {
+      const canonical = new URL(request.url)
+      canonical.pathname = pathname + '/'
+      return NextResponse.redirect(canonical, 308)
+    }
     const hostname = request.nextUrl.hostname
     const host = request.headers.get('host')?.split(':')[0]
     if (DOCS_ORIGIN && URL.canParse(DOCS_ORIGIN)) {
