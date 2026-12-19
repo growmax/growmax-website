@@ -1,0 +1,383 @@
+/* Make signup accessible even when the compact navigation hides secondary actions. */
+.mast .actions a[data-signup] {
+  display: inline-flex;
+}
+.mast .actions .solid,
+.inline-signup,
+.start-compare,
+.reader-start a {
+  white-space: nowrap;
+}
+.mast .actions .solid svg,
+a[data-signup] svg,
+.reader-start svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.mast .actions .solid {
+  gap: 8px;
+}
+.mast .bar {
+  justify-content: space-between;
+}
+.mast .bar nav {
+  margin-inline: auto;
+}
+.mast .actions {
+  margin-left: 0;
+}
+.intro > [data-signup],
+.gm-proof-lead [data-signup] {
+  margin-top: 24px;
+}
+.inline-signup,
+.guide-signup,
+.reader-start > a:last-child,
+.start-links a,
+.start-direct,
+.start-cost,
+.start-body,
+.reader-start {
+  display: flex;
+  align-items: center;
+}
+.inline-signup,
+.guide-signup,
+.reader-start > a:last-child,
+.start-compare {
+  gap: 6px;
+  font-weight: 550;
+  color: var(--text);
+}
+.inline-signup:hover,
+.guide-signup:hover,
+.reader-start > a:last-child:hover,
+.start-links .start-compare:hover {
+  color: var(--red);
+}
+.real-app .under {
+  padding-block: 12px;
+  gap: 10px 18px;
+}
+.real-app .under a {
+  color: var(--red);
+}
+.real-app .under a:hover {
+  color: var(--text);
+}
+.real-app .saved {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.real-app .saved a {
+  margin-left: auto;
+}
+.start-direct {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 26px;
+}
+.start-direct span {
+  font-weight: 500;
+  font-size: 15px;
+}
+.sap-signup-note {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--mid);
+}
+.reader-start {
+  justify-content: center;
+  gap: 15px 23px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.reader-start a {
+  font-size: 14px;
+}
+.reader-start .solid {
+  height: 42px;
+  padding-inline: 18px;
+}
+.reader-start > a:last-child {
+  white-space: normal;
+  max-width: 100%;
+  text-align: left;
+}
+.post > header {
+  padding-bottom: 40px;
+}
+.post .nextstep {
+  text-align: left;
+  color: var(--text);
+  padding: 30px 0 0;
+  background: transparent;
+  border-radius: 0;
+  border-top: 1px solid var(--edge);
+}
+.reader-kicker {
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 540;
+}
+.post .nextstep h2 {
+  margin: 10px 0 9px;
+  text-wrap: balance;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+.post .nextstep > p {
+  color: var(--mid);
+  line-height: 1.58;
+  margin: 0;
+}
+.post .article-actions {
+  margin-top: 22px;
+}
+.post .article-actions a {
+  text-decoration: none;
+}
+.start-choice {
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+  max-width: 700px;
+  color: var(--text);
+  margin: 36px auto 0;
+  background: white;
+  box-shadow:
+    0 2px 5px #11121606,
+    0 14px 35px -26px #1f26383b;
+  border: 1px solid #dedfe3;
+  border-radius: 18px;
+  overflow: hidden;
+  letter-spacing: -0.018em;
+}
+.start-uses {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--edge);
+  background: #f9f9fa;
+  padding: 5px;
+  gap: 4px;
+}
+.start-uses button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 43px;
+  color: #595b63;
+  font-weight: 490;
+  font-size: 14px;
+  letter-spacing: -0.018em;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  transition:
+    background 0.16s,
+    color 0.16s;
+}
+.start-uses button[aria-pressed='true'] {
+  background: white;
+  color: var(--text);
+  border-color: #e2e3e6;
+  box-shadow:
+    0 1px 3px #1011140d,
+    0 2px 8px -4px #10111419;
+  font-weight: 570;
+}
+.start-uses button[aria-pressed='true']:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  flex: none;
+}
+.start-uses button:hover {
+  color: var(--text);
+  background: #fff;
+}
+.start-body {
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+}
+.start-cost {
+  gap: 12px;
+  font-size: 23px;
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.start-cost b {
+  font-weight: 570;
+  padding-right: 13px;
+  border-right: 1px solid var(--edge);
+}
+.start-cost small {
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  color: var(--mid);
+}
+.start-choice .start-body p {
+  margin: 13px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 480;
+  letter-spacing: -0.02em;
+}
+.start-choice .start-body p + p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--mid);
+  font-weight: 430;
+}
+.start-links {
+  display: grid;
+  justify-items: stretch;
+  flex: none;
+  gap: 10px;
+  min-width: 175px;
+}
+.start-choice .start-links a {
+  justify-content: center;
+  font-size: 15px;
+  line-height: 1.15;
+  text-decoration: none;
+}
+.start-choice .start-links a.solid {
+  padding-inline: 18px;
+  color: #fff;
+}
+.start-choice .start-links .start-compare {
+  font-size: 13px;
+  color: #54565c;
+  min-height: 24px;
+}
+.start-compare svg {
+  width: 14px;
+  height: 14px;
+}
+.nextstep .start-choice {
+  margin: 22px 0 0;
+  max-width: none;
+}
+.start-choice :focus-visible,
+.reader-start a:focus-visible,
+a[data-signup]:focus-visible {
+  outline: 3px solid #3c74d8;
+  outline-offset: 1px;
+}
+@media (max-width: 920px) {
+  .real-app .under span {
+    order: 3;
+    width: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .start-choice {
+    border-radius: 14px;
+  }
+  .start-uses {
+    grid-template-columns: 1fr 1fr;
+  }
+  .start-body {
+    padding: 21px;
+    display: block;
+  }
+  .start-links {
+    margin-top: 20px;
+  }
+  .start-choice .start-links a.solid {
+    width: 100%;
+    height: 46px;
+  }
+  .start-cost {
+    font-size: 22px;
+  }
+  .start-cost small {
+    font-size: 13px;
+  }
+  .reader-start {
+    gap: 15px;
+    margin-top: 21px;
+  }
+  .reader-start a.solid {
+    height: 44px;
+  }
+  .real-app .saved .inline-signup {
+    margin-left: 0;
+  }
+  .real-app .under {
+    row-gap: 12px;
+  }
+  .mast .bar .actions {
+    margin-left: auto;
+  }
+  .mast .actions a[data-signup] {
+    padding-inline: 13px;
+  }
+}
+@media (max-width: 395px) {
+  .start-cost {
+    font-size: 20px;
+  }
+  .start-choice .start-body {
+    padding: 16px;
+  }
+  .start-uses button {
+    font-size: 13px;
+  }
+  .sun-hero .hero-buttons .solid,
+  .sun-hero .hero-buttons .outline {
+    font-size: 13px;
+    gap: 5px;
+    padding-inline: 10px;
+  }
+}
+
+/* Keep navigation and signup within reach on long reads. Reserve the masthead
+   height when a reader follows a link to a section or uses keyboard navigation. */
+@media screen and (min-height: 460px) {
+  html:has(.post-grid) {
+    scroll-padding-top: 88px;
+  }
+  body:has(.post-grid) .mast {
+    position: sticky;
+    top: 0;
+  }
+  .post-grid aside > div {
+    top: 98px;
+    max-height: calc(100svh - 118px);
+  }
+}
+@media screen and (min-height: 460px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    body:has(.post-grid) .mast::after {
+      content: '';
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      background: var(--red);
+      transform-origin: left;
+      animation: article-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes article-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+  }
+}

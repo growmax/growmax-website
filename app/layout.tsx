@@ -1,5 +1,6 @@
 import { preview } from '@/lib/site/preview'
-import { signupUrl } from '@/lib/site/signup'
+import { Signup } from '@/components/site/Signup'
+import SignupEvents from '@/components/site/SignupEvents'
 import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Analytics } from '@vercel/analytics/next'
@@ -7,13 +8,14 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import Nav from '@/components/site/Nav'
 import { JsonLd, organization, identity } from '@/lib/site/seo'
 import { BASE_URL } from '@/lib/seo/indexableRoutes'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { ArrowUp } from 'lucide-react'
 import './globals.css'
 import './site.css'
 import './proof.css'
 import './market.css'
 import './walkthrough.css'
 import './sun.css'
+import './signup.css'
 export const metadata: Metadata = { metadataBase: new URL(BASE_URL), icons: { icon: '/favicon.png' } }
 import { workflow, showWorkspace } from '@/lib/site/workflow'
 const groups = [
@@ -63,8 +65,7 @@ const groups = [
     ['Developers', '/docs/developers/'],
     ['About us', '/company/about'],
     ['Write for us', '/write-for-us'],
-    ['Book a demo', '/demo'],
-    ['Get started', signupUrl()],
+    ['Talk to our team', '/demo'],
   ],
 ] as const
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -93,6 +94,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               <iframe hidden src="https://www.googletagmanager.com/ns.html?id=GTM-WGDCWGV" />
             </noscript>
             <Analytics />
+            <SignupEvents />
             <SpeedInsights />
           </>
         )}
@@ -120,9 +122,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 <img src="/logo-color.png" width="450" height="96" alt="Growmax" />
               </a>
               <p>AI sales and commerce for distributors and manufacturers.</p>
-              <a href={signupUrl()}>
-                Get started <ArrowUpRight />
-              </a>
+              <Signup place="footer" label="Create a workspace" className="footer-signup" />
             </div>
             {groups.map(([group, ...links]) => (
               <div key={group}>

@@ -14,8 +14,12 @@ export default function Pricing() {
   const total = usage.reduce((sum, n, i) => sum + n * rates[i][1], 0)
   const p = plans[plan],
     add = packs(total - p.credits)
-  const choose = (i: number) => (
-    <a className={plans[i].name === 'Commerce' ? 'solid' : 'outline'} href={signupUrl(plans[i].name)}>
+  const choose = (i: number, placement = 'pricing_card') => (
+    <a
+      data-signup={placement}
+      className={plans[i].name === 'Commerce' ? 'solid' : 'outline'}
+      href={signupUrl(plans[i].name)}
+    >
       Choose {plans[i].name} <ArrowRight />
     </a>
   )
@@ -58,12 +62,12 @@ export default function Pricing() {
         </summary>
         <div className="plan-matrix" role="region" aria-label="Plan comparison" tabIndex={0}>
           {matrix.map((row) => (
-          <div key={row[0]} className="matrix">
-            {row.map((t, i) => (
-              <span key={i}>{t}</span>
-            ))}
-          </div>
-        ))}
+            <div key={row[0]} className="matrix">
+              {row.map((t, i) => (
+                <span key={i}>{t}</span>
+              ))}
+            </div>
+          ))}
         </div>
       </details>
       <div className="estimator" id="calculator">
@@ -73,7 +77,8 @@ export default function Pricing() {
         </h2>
         <p className="lead">
           Enter the tasks you expect Minori to complete this month. Each task has a fixed credit cost. Reading
-          one enquiry and drafting a quote together cost 15 credits. We’ve started with ten of each, exactly what Solo includes.
+          one enquiry and drafting a quote together cost 15 credits. We’ve started with ten of each, exactly
+          what Solo includes.
         </p>
         <div className="calcs">
           <div>
@@ -138,7 +143,7 @@ export default function Pricing() {
                 Includes your plan and the lowest-cost mix of whole packs for this month. Excludes taxes,
                 prior credit balances and other add-ons.
               </p>
-              {choose(plan)}
+              {choose(plan, 'pricing_calculator')}
             </div>
           </div>
         </div>

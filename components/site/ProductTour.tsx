@@ -1,5 +1,6 @@
 'use client'
 
+import { Signup } from './Signup'
 import { useEffect, useState } from 'react'
 import { ArrowRight, FileText, LayoutGrid, ShoppingBag } from 'lucide-react'
 
@@ -54,9 +55,7 @@ export function ProductTour() {
             </a>
           ))}
         </nav>
-        <a href="/demo">
-          Book a demo <ArrowRight />
-        </a>
+        <Signup place="tour" className="tour-signup" />
       </div>
       <picture>
         <source

@@ -71,6 +71,8 @@ const stages: Record<string, number> = {
 }
 
 import { articles, articleTopic } from '@/lib/site/articles'
+import { Signup, TopicSignup } from './Signup'
+import { signupIntent } from '@/lib/site/intent'
 import { workflow, showWorkspace } from '@/lib/site/workflow'
 const actions: Record<string, string[]> = {
   '/invoicing-and-collections': ['payment', 'Track a payment'],
@@ -130,7 +132,7 @@ export async function Feature({ p }: { p: Story }) {
           : '/revenue-platform'
   const [task, cta] = actions[p.path] || [
     demoTask(p.path),
-    industries.includes(p) ? 'See a trade demo' : 'Try the quote workflow',
+    industries.includes(p) ? 'Explore the sample workspace' : 'Try the quote workflow',
   ]
   const href = embedded ? (task === 'enquiry' ? '#workspace' : '#try-' + task) : workflow(task)
   const example =
@@ -276,15 +278,19 @@ export async function Feature({ p }: { p: Story }) {
             <a href={guide.docs}>
               {guide.label} <ArrowRight />
             </a>
-            <a href={'/demo?workflow=' + guide.task}>
-              See it in a demo <ArrowRight />
-            </a>
+            <Signup
+              place="buyers_guide"
+              className="guide-signup"
+              plan={signupIntent(p.path).plan.name}
+              label="Create your workspace"
+            />
           </div>
         </section>
       )}
       <FAQ questions={p.faqs} />
       <Related paths={p.related} />
       <End
+        initial={signupIntent(p.path).plan.name}
         title={pad ? 'Bring your own' : ai.includes(p) ? 'Put Minori' : 'Try the next'}
         accent={pad ? 'enquiry.' : ai.includes(p) ? 'to work.' : 'order.'}
       />
@@ -309,7 +315,7 @@ export function Comparison({ v }: { v: (typeof vendors)[number] }) {
         </h1>
         <p className="lead">{v.need}</p>
         <div className="pair">
-          <Action href={'/demo?workflow=' + comparisonTask} title="Try Growmax" />
+          <TopicSignup place="comparison_hero" plan={signupIntent(v.path).plan.name} />
           <a href="/pricing" className="outline">
             Compare costs
           </a>
@@ -350,11 +356,11 @@ export function Comparison({ v }: { v: (typeof vendors)[number] }) {
           <span className="kicker">Run your own test</span>
           <h2>{guide?.question ?? v.topic}</h2>
           <p>
-            {guide?.answer ?? 'Bring a redacted order to a walkthrough and compare what each team can see.'}
+            {guide?.answer ?? 'Use the same sample order in each product and compare what your team can see.'}
           </p>
         </div>
         <div className="guide-actions">
-          <a href={'/demo?workflow=' + comparisonTask}>
+          <a href={workflow(comparisonTask)}>
             Test this workflow <ArrowRight />
           </a>
           {guide && (
@@ -366,7 +372,7 @@ export function Comparison({ v }: { v: (typeof vendors)[number] }) {
       </div>
       <Related paths={[v.first, v.second, '/features', '/revenue-platform/compare']} />
       <FAQ questions={questions} />
-      <End title="Start with your" accent="toughest order." />
+      <End initial={signupIntent(v.path).plan.name} title="Start with your" accent="toughest order." />
     </>
   )
 }
@@ -382,7 +388,7 @@ export function Hub({ path }: { path: string }) {
             kicker="Buyer’s guide"
             title="Which platform"
             accent="fits your sale?"
-            lead="Use a real sales scenario to compare what each product does. Score both teams in the demo and save your own shortlist."
+            lead="Use a real sales scenario to compare what each product does. Score each workflow and save your own shortlist."
           />
           <section className="shell sap-eval">
             <div>

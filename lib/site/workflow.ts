@@ -10,6 +10,8 @@ const tours = new Set(
 )
 
 export function workflow(task: string, home = false) {
+  if (task === 'sap') return '/sap-integration#sample-order'
+  if (task === 'collections') task = 'invoice'
   if (showWorkspace && tours.has(task)) return (home ? '' : '/') + '#try-' + task
-  return '/demo?workflow=' + encodeURIComponent(task)
+  return '/pricing'
 }

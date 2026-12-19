@@ -20,6 +20,7 @@ import { connectFrame, previewOrigin, forgetVisit } from '@/lib/site/visit'
 import { localWorkspace } from '@/lib/site/workflow'
 import './Workspace.css'
 import Enquiry from './Enquiry'
+import { Signup } from './Signup'
 import { Mark } from './Mark'
 
 const urls: Record<string, string> = {
@@ -357,9 +358,7 @@ export function Workspace({ initial = 'overview' }: { initial?: string }) {
           >
             Start again <RotateCcw />
           </button>
-          <a href="/demo">
-            Book a demo <ArrowRight />
-          </a>
+          <Signup place="workspace_retry" className="inline-signup" label="Create a workspace" />
         </div>
       )}
       <div key={attempt} hidden={view !== 'enquiry' || !!problem}>
@@ -375,6 +374,7 @@ export function Workspace({ initial = 'overview' }: { initial?: string }) {
       {record && view === 'quote' && active.endsWith(record.id) && (
         <div className="saved" role="status">
           <CheckCircle2 /> {record.quoteNumber} saved as a draft · ${Number(record.totalAmount).toFixed(2)}{' '}
+          <Signup place="draft_saved" className="inline-signup" label="Sign up to quote your buyers" />
           <button onClick={() => go('enquiry')}>
             New enquiry <ArrowRight />
           </button>
@@ -401,6 +401,7 @@ export function Workspace({ initial = 'overview' }: { initial?: string }) {
         />
       </div>
       <div className="under">
+        <Signup place="workspace" className="inline-signup" label="Create your own workspace" />
         <span>
           Use fictional data only. Chats and drafts reset after 30 minutes. Nothing goes to customers.
         </span>

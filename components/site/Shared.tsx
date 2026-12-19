@@ -1,5 +1,6 @@
-import { signupUrl } from '@/lib/site/signup'
-import { ArrowRight, ArrowUpRight, Plus, ChevronRight } from 'lucide-react'
+import { Signup } from './Signup'
+import PlanChoice from './PlanChoice'
+import { ArrowRight, Plus, ChevronRight } from 'lucide-react'
 import { info } from '@/content/pages'
 import type { Story } from '@/content/types'
 export function Art({ art, eager = false }: { art: Story['art']; eager?: boolean }) {
@@ -38,23 +39,18 @@ export function FAQ({ questions }: { questions: string[][] }) {
 export function End({
   title = 'Ready for the',
   accent = 'next order?',
+  initial,
 }: {
   title?: string
   accent?: string
+  initial?: string
 }) {
   return (
     <section className="finish">
       <h2 className="big">
         {title} <em>{accent}</em>
       </h2>
-      <div className="pair">
-        <a className="solid" href={signupUrl()}>
-          Get started <ArrowUpRight />
-        </a>
-        <a className="outline" href="/demo">
-          Book a demo
-        </a>
-      </div>
+      <PlanChoice initial={initial} />
     </section>
   )
 }
@@ -96,11 +92,13 @@ export function Intro({
   title,
   accent,
   lead,
+  showSignup = true,
 }: {
   kicker: string
   title: string
   accent: string
   lead: string
+  showSignup?: boolean
 }) {
   return (
     <div className="intro shell">
@@ -109,6 +107,7 @@ export function Intro({
         {title} <em>{accent}</em>
       </h1>
       <p className="lead">{lead}</p>
+      {showSignup && <Signup place="intro" label="Sign up for Growmax" />}
     </div>
   )
 }

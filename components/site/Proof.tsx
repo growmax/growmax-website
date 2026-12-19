@@ -1,3 +1,4 @@
+import { Signup } from './Signup'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -59,17 +60,19 @@ function Conclusion({ sap = false }: { sap?: boolean }) {
     <section className="shell gm-proof-close">
       <div>
         <h2>
-          {sap ? 'Bring a sample' : 'Try a sample'} <em>{sap ? 'SAP order.' : 'enquiry.'}</em>
+          {sap ? 'Start with' : 'Price your first'} <em>{sap ? 'one order.' : 'enquiry.'}</em>
         </h2>
         <p>
           {sap
-            ? 'Walk through the checks your SAP team needs, from the first material lookup to order confirmation.'
+            ? 'Scale includes API access. Confirm your SAP release and connector requirements with us before you subscribe. Implementation is scoped separately.'
             : 'See how an enquiry from a dealer becomes a quote your sales team can review.'}
         </p>
       </div>
-      <a className="solid" href={sap ? '/demo?workflow=sap' : '/ai-quoting'}>
-        {sap ? 'Discuss your integration' : 'Explore AI quoting'} <ArrowRight />
-      </a>
+      <Signup
+        place="story_close"
+        plan={sap ? 'Scale' : undefined}
+        label={sap ? 'Sign up for Scale' : 'Sign up for Growmax'}
+      />
     </section>
   )
 }
@@ -88,6 +91,7 @@ export function Customers() {
             Meet three Growmax customers and the people who sell their products, from electrical distributors
             to service engineers on site.
           </p>
+          <Signup place="customers_hero" label="Sign up for Growmax" />
         </div>
       </section>
       <div className="shell gm-proof-index">
@@ -252,9 +256,10 @@ export function Sap() {
             Dealers want to know what a part costs and when it can ship. Connect Growmax to SAP ECC or SAP
             S/4HANA so your reps and buyers can check an order before anyone promises a delivery date.
           </p>
-          <a className="solid" href="/demo?workflow=sap">
-            Talk to our team <ArrowRight />
-          </a>
+          <Signup place="sap_hero" plan="Scale" label="Sign up for Scale" />
+          <small className="sap-signup-note">
+            API access is included. SAP implementation is scoped separately.
+          </small>
         </div>
         <OrderExample />
       </section>
@@ -339,7 +344,7 @@ export function Sap() {
             Compare Sana Commerce <ArrowUpRight />
           </a>
           <a href="/demo?workflow=sap">
-            Bring an SAP sample order <ArrowUpRight />
+            Discuss your SAP connection <ArrowUpRight />
           </a>
         </div>
         <div>

@@ -11,6 +11,7 @@ import { KnowledgeExample } from '@/components/site/KnowledgeExample'
 import { MinoriOnDuty } from '@/components/site/MinoriOnDuty'
 import { HeroScene } from '@/components/site/HeroScene'
 import { Walkthrough } from '@/components/site/Walkthrough'
+import { Signup, soloLabel } from '@/components/site/Signup'
 import { Art, FAQ, End } from '@/components/site/Shared'
 import { Schema, seo } from '@/lib/site/seo'
 
@@ -103,11 +104,9 @@ export default function Home() {
               customer app.
             </p>
             <div className="pair hero-buttons">
-              <a className="solid" href={showWorkspace ? '#workspace' : '#watch-enquiry'}>
+              <Signup place="home_hero" plan="Solo" label={soloLabel} />
+              <a className="outline" href={showWorkspace ? '#workspace' : '#watch-enquiry'}>
                 {showWorkspace ? 'Try the real app' : 'Watch Minori quote'} <ArrowDown />
-              </a>
-              <a className="outline" href="/demo">
-                Book a demo
               </a>
             </div>
           </div>

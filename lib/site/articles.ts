@@ -1,5 +1,6 @@
 import 'server-only'
 import sanitize from 'sanitize-html'
+import { signupUrl } from './signup'
 import { review } from './review'
 import { cache } from 'react'
 import journal from '@/content/published-journal.json'
@@ -22,7 +23,7 @@ export type Article = {
 }
 type Doc = Article & { sourceId?: number; publishedAt: string; sourceUpdatedAt?: string; _status: string }
 function clean(html: string) {
-  return sanitize(html || '', {
+  const safe = sanitize(html || '', {
     allowedTags: [...sanitize.defaults.allowedTags, 'img'].filter((t) => t !== 'h1'),
     allowedAttributes: {
       a: ['href', 'title', 'rel'],
@@ -56,6 +57,23 @@ function clean(html: string) {
       }),
     },
   })
+  // The four archived invitations are part of the article HTML in Payload.
+  // Update both the cached export and published copy at render time, after sanitizing.
+  return safe
+    .replace(
+      /Bring that order to a <a href="\/demo"[^>]*>Growmax demo<\/a>/g,
+      'Check those fields in the <a href="/sap-integration#sample-order">SAP order example</a>',
+    )
+    .replace(
+      /(or )?<a href="\/demo"[^>]*>(?:book a demo|request a demo)<\/a>/gi,
+      (_, conjunction) =>
+        (conjunction ?? '') +
+        '<a href="' +
+        signupUrl() +
+        '">' +
+        (conjunction ? 'sign' : 'Sign') +
+        ' up for Growmax</a>',
+    )
 }
 function article(d: Doc): Article {
   return {

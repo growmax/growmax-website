@@ -1,3 +1,4 @@
+import { Signup } from './Signup'
 import { ArrowDownToLine, ArrowUpRight, Check, CircleAlert, Minus } from 'lucide-react'
 import {
   archive,
@@ -60,6 +61,7 @@ export default function QuotingBenchmark({ page }: { page: PageInfo }) {
             </h1>
             <p>{summary}</p>
             <div className={s.actions}>
+              <Signup place="benchmark" className="benchmark-start" label="Sign up for Growmax" />
               <a href={archive} download>
                 Download test kit <ArrowDownToLine size={17} />
               </a>

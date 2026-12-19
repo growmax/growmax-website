@@ -14,7 +14,7 @@ declare global {
 // Use the existing Google tag in GTM-WGDCWGV. Its GA4 click trigger targets
 // a legacy CSS class. A dataLayer object alone never reaches this stream.
 // The Google command queue expects an arguments object, even before tag load.
-function googleLead(..._args: ['event', 'generate_lead', AnalyticsData]) {
+function googleEvent(..._args: ['event', 'generate_lead' | 'signup_click', AnalyticsData]) {
   window.dataLayer?.push(arguments)
 }
 
@@ -29,8 +29,8 @@ export function trackEvent(name: string, data?: AnalyticsData): void {
 
   try {
     window.dataLayer = window.dataLayer || []
-    if (name === 'generate_lead') {
-      googleLead('event', name, { ...data, send_to: 'G-6BRERV4M0J' })
+    if (name === 'generate_lead' || name === 'signup_click') {
+      googleEvent('event', name, { ...data, send_to: 'G-6BRERV4M0J' })
     } else {
       window.dataLayer.push({ event: name, ...data })
     }

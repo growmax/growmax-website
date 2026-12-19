@@ -72,6 +72,7 @@ export default async function Page({ params }: Props) {
           ]}
         />
         <Intro
+          showSignup={false}
           kicker="Growmax pricing"
           title="Growmax plans"
           accent="and pricing."

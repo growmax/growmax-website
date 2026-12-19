@@ -27,7 +27,11 @@ async function get(path: string) {
   return r.text()
 }
 const issues: string[] = []
+const portal = 'https://signup.growmaxai.com/'
+const signupDestinations = new Set([portal, ...plans.map((p) => portal + '?plan=' + p.name.toLowerCase())])
 const downloads = new Set([
+  '/ridgeline-enquiry.xlsx',
+  '/ridgeline-enquiry.pdf',
   factsPath,
   sourceFile,
   resultFile,
@@ -101,6 +105,30 @@ async function worker() {
       'canonical ' + path,
     )
     expect(!/noindex/.test($('meta[name=robots]').attr('content') || ''), 'robots ' + path)
+    for (const section of ['.mast', 'main', 'footer']) {
+      const links = $(section + ' a[href^="' + portal + '"]')
+      expect(links.length > 0, 'missing signup in ' + section + ' ' + path)
+    }
+    $('a[data-signup],a[href*="signup.growmax"]').each((_, a) => {
+      expect(signupDestinations.has($(a).attr('href') || ''), 'unexpected signup URL ' + path)
+    })
+    $('main a[href]').each((_, a) => {
+      const link = new URL($(a).attr('href')!, BASE_URL + path)
+      if (link.origin === BASE_URL && link.pathname === '/demo') {
+        expect(
+          path === '/sap-integration' && link.search === '?workflow=sap',
+          'unexpected demo invitation ' + path,
+        )
+      }
+    })
+    if (path.startsWith('/blog/')) {
+      const intro = $('article header a[data-signup="article_intro"]')
+      const plan = $('article .nextstep a[data-signup="article_plan"]')
+      expect(
+        intro.length === 1 && plan.length === 1 && intro.attr('href') === plan.attr('href'),
+        'article plan ' + path,
+      )
+    }
     const graph = $('script[type="application/ld+json"]')
       .toArray()
       .flatMap((el) => {
@@ -171,7 +199,9 @@ async function worker() {
         expect(r.title === a.title && $('h1').text() === r.title && a.sections.length > 0, 'version ' + path)
         expect($('.article-answer').text().includes(r.answer) && full.includes(r.answer), 'body ' + path)
         expect(
-          $('.article-actions a[href^="/demo?"]').length === 1 &&
+          $('#growmax-next-steps a[data-signup="article_plan"]').length === 1 &&
+            $('article a[data-signup="article_intro"]').length === 1 &&
+            !$('article a[href^="/demo"]').length &&
             $('article a[href="' + r.docs + '"]').length > 0,
           'next step ' + path,
         )
