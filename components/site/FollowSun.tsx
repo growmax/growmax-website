@@ -1,5 +1,6 @@
 'use client'
 
+import { Signup, soloLabel } from './Signup'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown,
@@ -43,34 +44,17 @@ function season(start: number, step: number) {
 }
 const source = '#knowledge-hub'
 
-function actions(key: Opening) {
-  const demo = showWorkspace ? '#workspace' : '#product-quote'
-  const work = {
-    href: demo,
+function explore(key: Opening) {
+  if (key === 'marketing') return { href: buyerReview, label: 'Find quiet buyers' }
+  if (key === 'knowledge') return { href: source, label: 'Test the rule' }
+  if (key === 'reorder')
+    return { href: showWorkspace ? '#try-reorder' : '#watch-reorder', label: 'Check reorders' }
+  if (key === 'commerce') return { href: '/b2b-ecommerce', label: 'See the store' }
+  if (key === 'sap') return { href: '/sap-integration', label: 'Explore SAP' }
+  return {
+    href: showWorkspace ? '#workspace' : '#product-quote',
     label: showWorkspace ? 'Try the real app' : 'See the quote',
   }
-  const hub = { href: source, label: 'How Minori knows' }
-  if (key === 'marketing')
-    return [
-      {
-        href: buyerReview,
-        label: 'Find quiet buyers',
-      },
-      work,
-    ]
-  if (key === 'knowledge') return [{ href: source, label: 'Test the rule' }, work]
-  if (key === 'reorder')
-    return [
-      {
-        href: showWorkspace ? '#try-reorder' : '#watch-reorder',
-        label: showWorkspace ? 'Check reorders' : 'See the reorder',
-      },
-      work,
-    ]
-  if (key === 'commerce') return [{ href: '/b2b-ecommerce', label: 'See the store' }, work]
-  if (key === 'reps') return [work, { href: '/sales-rep-app', label: 'For sales reps' }]
-  if (key === 'sap') return [{ href: '/sap-integration', label: 'Explore SAP' }, work]
-  return [work, hub]
 }
 
 // Stage changes follow the visitor's clock on arrival. Subsequent chapters are a
@@ -133,7 +117,7 @@ export function FollowSun() {
   const stops = [...copy.stops, closing]
   const stop = stops[step]
   const next = () => setStep((s) => (s + 1) % stops.length)
-  const [primary, secondary] = actions(key)
+  const secondary = explore(key)
   const playing = onScreen && !paused
   const draft = showWorkspace ? '#try-draft' : '#product-quote'
   const input = showWorkspace ? '#try-enquiry' : '#watch-enquiry'
@@ -190,13 +174,14 @@ export function FollowSun() {
         </h1>
         <p>{copy.text}</p>
         <div className="pair hero-buttons">
-          <a className="solid" href={primary.href}>
-            {primary.label}
-            {primary.href.startsWith('#') ? <ArrowDown /> : <ArrowUpRight />}
-          </a>
+          <Signup
+            place="home_hero"
+            plan={key === 'sap' ? 'Scale' : 'Solo'}
+            label={key === 'sap' ? 'Sign up for Scale' : soloLabel}
+          />
           <a className="outline" href={secondary.href}>
             {secondary.label}
-            <ArrowRight />
+            {secondary.href.startsWith('#') ? <ArrowDown /> : <ArrowUpRight />}
           </a>
         </div>
       </div>

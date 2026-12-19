@@ -15,6 +15,8 @@ const chapters = [
   [9.67, 'The handoff'],
 ] as const
 
+import { Signup } from './Signup'
+
 type ProductIntro = { headline: string; accent: string; lead: string; href: string; cta: string }
 
 export function MinoriFilm({ product }: { product?: ProductIntro } = {}) {
@@ -118,22 +120,13 @@ export function MinoriFilm({ product }: { product?: ProductIntro } = {}) {
               'Minori is your 24/7 AI sales and marketing teammate. Hand over a buyer’s list for a priced quote, or ask which regulars missed a reorder.'}
           </p>
           <div className="hero-buttons pair">
+            <Signup place="minori_hero" label="Sign up for Growmax" />
             <a
-              className="solid"
+              className="mf-source"
               href={product?.href ?? (showWorkspace ? workflow('enquiry', true) : '#product-quote')}
             >
-              {product?.cta ?? (showWorkspace ? 'Try a quote' : 'See a quote')}{' '}
-              {product && !showWorkspace ? <ArrowUpRight /> : <ArrowDown />}
+              {product?.cta ?? 'Try an enquiry'} <ArrowDown />
             </a>
-            {product ? (
-              <a className="mf-source" href={workflow('reorder')}>
-                Spot a reorder <ArrowUpRight />
-              </a>
-            ) : (
-              <a className="mf-source" href="#knowledge-hub">
-                Why the extra 50 m? <ArrowDown />
-              </a>
-            )}
           </div>
         </div>
         <figure className="mf-screen">

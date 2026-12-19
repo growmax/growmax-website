@@ -4,10 +4,12 @@ import { notFound } from 'next/navigation'
 import { articles, findArticle, articleTopic, type Article } from '@/lib/site/articles'
 import { seo, Schema, identity } from '@/lib/site/seo'
 import { BASE_URL } from '@/lib/seo/indexableRoutes'
-import { Crumb, End } from '@/components/site/Shared'
+import { Crumb } from '@/components/site/Shared'
 import { info } from '@/content/pages'
 import { ArrowRight } from 'lucide-react'
-import { demoTask } from '@/content/buyer-guides'
+import { signupIntent } from '@/lib/site/intent'
+import { TopicSignup } from '@/components/site/Signup'
+import PlanChoice from '@/components/site/PlanChoice'
 export const revalidate = false
 type Props = { params: Promise<{ slug: string }> }
 const details = (p: Article) => ({ title: p.title, description: p.excerpt, path: '/blog/' + p.slug })
@@ -25,6 +27,7 @@ export default async function Post({ params }: Props) {
   const url = BASE_URL + '/blog/' + slug,
     revision = review(a),
     path = articleTopic(a),
+    intent = signupIntent(path),
     destination = info(path)!
   const related = (await articles()).filter(
     (b) =>
@@ -85,6 +88,12 @@ export default async function Post({ params }: Props) {
             {a.author} <span>·</span> <time dateTime={a.createdAt}>{a.date}</time>
             {a.readTime && ' · ' + a.readTime}
           </div>
+          <div className="reader-start">
+            <TopicSignup place="article_intro" plan={intent.plan.name} />
+            <a href={destination.path}>
+              {destination.label} <ArrowRight />
+            </a>
+          </div>
         </header>
         <div className="post-grid">
           <aside>
@@ -113,8 +122,10 @@ export default async function Post({ params }: Props) {
             <div className="nextstep" id={revision ? nextId : undefined}>
               {anchors(nextId)}
               {!related.length && anchors('related')}
-              <b>{revision?.label ?? 'Try it in Growmax'}</b>
-              <p>{destination.description}</p>
+              <div className="reader-kicker">In your Growmax workspace</div>
+              <h2>{intent.title}</h2>
+              <p>{intent.detail}</p>
+              <PlanChoice initial={intent.plan.name} place="article_plan" />
               <div className="article-actions">
                 <a href={destination.path}>
                   {destination.label} <ArrowRight />
@@ -124,9 +135,6 @@ export default async function Post({ params }: Props) {
                     Read the setup guide <ArrowRight />
                   </a>
                 )}
-                <a href={'/demo?workflow=' + demoTask(path)}>
-                  Book a walkthrough <ArrowRight />
-                </a>
               </div>
             </div>
           </div>
@@ -146,7 +154,6 @@ export default async function Post({ params }: Props) {
           </div>
         </section>
       )}
-      <End />
     </>
   )
 }

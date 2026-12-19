@@ -150,9 +150,8 @@ export async function guide(full: boolean) {
   const out = [
     '# Growmax',
     '> AI sales and commerce for B2B distributors, manufacturers and wholesalers. Minori is the AI teammate inside Growmax.',
-    'For a product demonstration, choose a workflow at ' +
-      BASE_URL +
-      '/demo. Product examples use sample orders. Availability depends on the plan, permissions and connected data.',
+    '[Sign up for Growmax](' + signupUrl() + '). Choose a paid plan and a data region. [Compare plans](' + BASE_URL + '/pricing).',
+    '[Try the Growmax app](' + BASE_URL + '/#workspace) with fictional records. Features depend on the plan, permissions and connected data.',
     'Minori can read an enquiry, suggest catalogue matches and prepare a quotation for review. Growmax calculates the prices. A team can follow the sale through ordering, fulfilment, invoicing and collection.',
   ]
   out.push(

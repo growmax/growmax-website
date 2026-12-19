@@ -1,7 +1,7 @@
 'use client'
-import { signupUrl } from '@/lib/site/signup'
+import { Signup } from './Signup'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, ChevronDown, ArrowRight, X, Menu } from 'lucide-react'
+import { ChevronDown, ArrowRight, X, Menu } from 'lucide-react'
 
 import { workflow, showWorkspace } from '@/lib/site/workflow'
 const menus = [
@@ -123,15 +123,12 @@ export default function Nav() {
           ))}
           <a href="/features">Features</a>
           <a href="/pricing">Pricing</a>
-          <a className="mobile-book" href="/demo">
-            Book a demo
+          <a className="mobile-book" href={workflow('overview')}>
+            {showWorkspace ? 'Try the app' : 'View plans'}
           </a>
         </nav>
         <div className="actions">
-          <a href="/demo">Book a demo</a>
-          <a className="solid" href={signupUrl()}>
-            Get started <ArrowUpRight />
-          </a>
+          <Signup place="header" />
           <button
             id="hamburger"
             aria-label="Toggle menu"

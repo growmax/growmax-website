@@ -2,7 +2,9 @@ import { ArrowUpRight, ArrowRight, FileText, Check, ArrowDown, ChevronRight } fr
 import { trade } from '@/content/trade'
 import type { Story } from '@/content/types'
 import { Mark } from './Mark'
-import { Crumb, Action } from './Shared'
+import { Crumb } from './Shared'
+import { TopicSignup } from './Signup'
+import { signupIntent } from '@/lib/site/intent'
 import { Basket, Measure, TaskChooser } from './Explore'
 import { MinoriFilm } from './MinoriFilm'
 const scenes: Record<string, [string, string, string]> = {
@@ -68,6 +70,7 @@ export function CommercialHero({
     '/purchase-order-management',
   ].includes(p.path)
   const scene = scenes[p.path]
+  const { plan } = signupIntent(p.path)
   const body = (
     <div className="folio-copy">
       <Crumb parent={parent} label={p.label} />
@@ -80,9 +83,9 @@ export function CommercialHero({
       </h1>
       <p className="lead">{p.lead}</p>
       <div className="pair">
-        <Action href={href} title={cta} />
-        <a className="outline" href={item ? '#request' : example[0]}>
-          {item ? 'See a sample order' : example[1]}
+        <TopicSignup place="product_hero" plan={plan.name} />
+        <a className="outline" href={item ? '#request' : isQuote || isAI ? href : example[0]}>
+          {item ? 'See a sample order' : isQuote || isAI ? cta : example[1]}
         </a>
       </div>
     </div>

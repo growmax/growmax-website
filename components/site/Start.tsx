@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import { ArrowRight, CheckCircle2 } from 'lucide-react'
+import { Signup } from './Signup'
 import { trackEvent } from '@/lib/analytics'
 import { plans } from '@/content/pricing'
 
@@ -55,6 +56,10 @@ export default function Start() {
           See Minori turn an enquiry into a quote, try a dealer approval or follow an order through two
           deliveries. Choose the workflow that matters to your team.
         </p>
+        <div className="start-direct">
+          <span>Ready to start on your own?</span>
+          <Signup place="demo_page" plan={plan} label="Sign up for Growmax" />
+        </div>
         <img className="start-brand" src="/trade/industrial-manufacturing.webp" alt="" />
       </div>
       <div className="entry">
@@ -67,23 +72,7 @@ export default function Start() {
                 ? 'This local walkthrough did not send your details, create an account or book a meeting.'
                 : 'The Growmax team will follow up.'}
             </p>
-            <a
-              className="solid"
-              href={
-                options[choice][1] === 'sap'
-                  ? '/sap-integration#sample-order'
-                  : preview
-                    ? '/#try-' + options[choice][1]
-                    : '/minori-ai'
-              }
-            >
-              {options[choice][1] === 'sap'
-                ? 'Explore the SAP example'
-                : preview
-                  ? 'Try the workflow'
-                  : 'Meet Minori'}{' '}
-              <ArrowRight />
-            </a>
+            <Signup place="demo_confirmation" plan={plan} label="Create your workspace" />
           </>
         ) : (
           <form

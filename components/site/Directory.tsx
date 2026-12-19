@@ -6,6 +6,8 @@ import { approvalFAQ, priceFAQ } from '@/content/featurePages'
 import { Records } from './Records'
 import { showWorkspace } from '@/lib/site/workflow'
 import { features } from '@/content/features'
+import { Signup } from './Signup'
+
 export function FeaturePage({ page }: { page: PageInfo }) {
   const all = page.path === '/features',
     prices = page.path === '/b2b-pricing'
@@ -54,28 +56,14 @@ export function FeaturePage({ page }: { page: PageInfo }) {
         <h1>{all ? 'Explore Growmax.' : prices ? 'B2B product pricing.' : 'Order approvals.'}</h1>
         <p>{intro}</p>
         <div className="pair">
-          {all ? (
-            <>
-              <a className="solid" href="#directory">
-                Browse all {features.length} features <ArrowRight />
-              </a>
-              <a className="outline" href="#pricing">
-                Try product pricing
-              </a>
-              <a href="#approval" className="outline">
-                Try an approval
-              </a>
-            </>
-          ) : (
-            <>
-              <a className="solid" href={prices ? '#pricing' : '#approval'}>
-                Try the example <ArrowRight />
-              </a>
-              <a className="outline" href={prices ? '/demo?workflow=quote' : '/demo?workflow=customer'}>
-                Book a demo
-              </a>
-            </>
-          )}
+          <Signup
+            place="feature_hero"
+            plan={all || prices ? undefined : 'Growth'}
+            label={all || prices ? 'Sign up for Growmax' : 'Sign up for Growth'}
+          />
+          <a className="outline" href={all ? '#directory' : prices ? '#pricing' : '#approval'}>
+            {all ? 'Browse all ' + features.length + ' features' : 'Try the example'} <ArrowRight />
+          </a>
         </div>
       </section>
       {all && showWorkspace && <Records />}
@@ -137,7 +125,7 @@ export function FeaturePage({ page }: { page: PageInfo }) {
             : ['/features', '/dealer-portal-software', '/quote-management']
         }
       />
-      <End title="See your own" accent="workflow." />
+      <End title="Set up your" accent="workflow." initial={all || prices ? undefined : 'Growth'} />
     </>
   )
 }
